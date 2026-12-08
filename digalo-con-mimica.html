@@ -43,7 +43,7 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 .tm.warn{color:var(--no);animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.1)}}
 .lead{text-align:center;font-weight:600;font-size:1.15rem;margin:4px 0 12px}
 /* ---------- opciones ---------- */
-.sec{background:var(--card);border-radius:20px;padding:14px 16px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.sec{position:relative;background:var(--card);border-radius:20px;padding:14px 16px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .sec .lh h3{margin:0 0 10px}.sec h3{margin:0 0 10px;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px;font-weight:600}
 .stp{display:flex;align-items:center;gap:12px}.stp b{font-size:1.1rem;font-weight:600;min-width:1.4em;text-align:center}.stp button{width:40px;height:40px;border-radius:50%;padding:0;font-size:1.3rem;line-height:1;font-weight:700}.stp button:disabled{opacity:.35}
@@ -57,7 +57,7 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 .sq{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;border:0;border-radius:20px;color:#fff;background:var(--cg);font-weight:700;font-size:1.02rem;line-height:1.1;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.18);filter:grayscale(1) opacity(.5);transition:filter .15s,transform .1s}
 .sq .e{font-size:2.5rem;line-height:1}.sq .ck{position:absolute;top:6px;right:8px;display:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b8a3e;font-size:.8rem;line-height:22px}
 .sq.on{filter:none}.sq.on .ck{display:block}.sq:active{transform:translateY(3px)}
-.lh{display:flex;align-items:center;justify-content:space-between}.q{width:34px;height:34px;border-radius:50%;padding:0;font-weight:700;font-size:1.1rem;border-color:var(--ac);color:var(--ac)}
+.fq{position:absolute;top:10px;right:12px}.lh{display:flex;align-items:center;justify-content:space-between}.q{width:34px;height:34px;border-radius:50%;padding:0;font-weight:700;font-size:1.1rem;border-color:var(--ac);color:var(--ac)}
 .ci.on{border-color:var(--ac);background:var(--bd)}.ci{flex:0 0 auto;width:80px;padding:8px 10px;font-size:1.05rem;font-weight:600;text-align:center;border-radius:14px;border:3px solid var(--ac)}.chips button.pen{flex:0 0 auto;min-width:0;padding:10px 16px}.bot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.bot button{padding:12px 22px;font-weight:700;letter-spacing:.06em;border-color:var(--ac);color:var(--ac);border-radius:999px}.bot .fz{background:var(--ac);color:#fff}.tmr{display:flex;justify-content:flex-end;margin:4px 0 0}
 .hb{padding:3px 10px;font-size:.78rem;width:100%;text-align:left;font-weight:600;border-color:var(--ac);color:var(--ac)}
 .ib2{display:grid;gap:6px;font-size:1rem}.ib2 div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding:5px 0}.ib2 span:first-child{color:var(--mut)}.ib2 b{text-align:right}
@@ -182,17 +182,17 @@ function homeH(){return `<div class="home">${thb()}<div class="hero-emoji" aria-
 function setupH(){
  const A=cfg.mode=="alt",tc=false,mc=false;
  return bar("Opciones",thb(),"home")+`
-<div class="sec"><h3>🎮 General</h3>
+<div class="sec"><button class="q fq" data-a="help" aria-label="Ayuda">?</button><h3>🎮 General</h3>
  <div class="row"><span>Cantidad de equipos</span><div class="stp"><button data-a="nm" ${cfg.n<=2?"disabled":""} aria-label="Menos equipos">−</button><b>${cfg.n}</b><button data-a="np" ${cfg.n>=8?"disabled":""} aria-label="Más equipos">＋</button></div></div>
- <div class="lbl lh"><span>Modo de juego</span><button class="q" data-a="help" aria-label="Explicación de los métodos">?</button></div>
+ <div class="lbl">Modo de juego</div>
  <div class="seg"><button class="${!A?"sel":""}" data-a="mode" data-v="timed"><span>⏱️</span>Por tiempo</button><button class="${A?"sel":""}" data-a="mode" data-v="alt"><span>🔁</span>Por turnos</button></div>
  <div class="lbl">Tiempo</div>
  <div class="chips">${TP.map(s=>`<button class="${!tc&&s==cfg.secs?"sel":""}" data-a="time" data-v="${s}">${s} seg</button>`).join("")}</div>
 </div>
-<div class="sec"><h3>👥 Equipos</h3>${cfg.teams.map((t,i)=>`<div class="tr" style="--tc:${t.color}"><button class="ib" data-a="icon" data-i="${i}" aria-label="Cambiar ícono del equipo ${i+1}">${t.icon}</button><button class="cb" data-a="color" data-i="${i}" style="background:${t.color}" aria-label="Color del equipo ${i+1}"></button><input class="ni" data-i="${i}" value="${esc(t.name)}" maxlength="14" placeholder="Equipo ${i+1}" aria-label="Nombre del equipo ${i+1}"></div>`).join("")}<p class="note">Tocá el ícono para cambiarlo y escribí el nombre que quieras.</p></div>
-<div class="sec"><div class="lh"><h3>🏆 Puntaje máximo</h3><button class="q" data-a="helpm" aria-label="Cómo funciona el puntaje máximo">?</button></div><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button></div>
+<div class="sec"><button class="q fq" data-a="helpe" aria-label="Ayuda">?</button><h3>👥 Equipos</h3>${cfg.teams.map((t,i)=>`<div class="tr" style="--tc:${t.color}"><button class="ib" data-a="icon" data-i="${i}" aria-label="Cambiar ícono del equipo ${i+1}">${t.icon}</button><button class="cb" data-a="color" data-i="${i}" style="background:${t.color}" aria-label="Color del equipo ${i+1}"></button><input class="ni" data-i="${i}" value="${esc(t.name)}" maxlength="14" placeholder="Equipo ${i+1}" aria-label="Nombre del equipo ${i+1}"></div>`).join("")}<p class="note">Tocá el ícono para cambiarlo y escribí el nombre que quieras.</p></div>
+<div class="sec"><button class="q fq" data-a="helpm" aria-label="Ayuda">?</button><h3>🏆 Puntaje máximo</h3><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button></div>
  <p class="note" id="mn">${cfg.max?`Al terminar cada ronda se cuenta: gana el que más puntos tenga si alguien llegó a ${cfg.max}.`:"El juego termina cuando ustedes quieran, con el botón Terminar."}</p></div>
-<div class="sec"><h3>🗂️ Categorías</h3><div class="sqs">${CATS.map(c=>{const on=cfg.cats.includes(c),m=meta(c);return `<button class="sq ${on?"on":""}" style="--cg:${m.g}" data-a="cat" data-v="${esc(c)}" aria-pressed="${on}"><span class="e">${m.icon}</span>${esc(c)}<span class="ck">✔</span></button>`}).join("")}</div><p class="note">${cfg.cats.length?"Las tarjetas salen mezcladas de las categorías elegidas.":"Elegí al menos una categoría para empezar."}</p></div>
+<div class="sec"><button class="q fq" data-a="helpc" aria-label="Ayuda">?</button><h3>🗂️ Categorías</h3><div class="sqs">${CATS.map(c=>{const on=cfg.cats.includes(c),m=meta(c);return `<button class="sq ${on?"on":""}" style="--cg:${m.g}" data-a="cat" data-v="${esc(c)}" aria-pressed="${on}"><span class="e">${m.icon}</span>${esc(c)}</button>`}).join("")}</div><p class="note">${cfg.cats.length?"Las tarjetas salen mezcladas de las categorías elegidas.":"Elegí al menos una categoría para empezar."}</p></div>
 <div class="sb"><button class="big start" data-a="start" ${cfg.cats.length?"":"disabled"}>¡EMPEZAR!</button></div>`}
 
 function head(){return `<header class="top"><div class="tl"><button class="hb" data-a="info">⚙️ Opciones</button><button class="hb" data-a="hist">📜 Historial</button></div><div class="tw"><div id="teams">${teams.map((x,i)=>`<div class="team ${i==act()?"on":""}" style="--tc:${x.color}"><span>${x.icon} ${esc(x.name)}</span><b>${x.score}</b></div>`).join("")}</div>${cfg.max?`<div class="meta">🎯 Meta: ${cfg.max} puntos</div>`:""}</div></header>`}
@@ -252,8 +252,10 @@ $("app").onclick=e=>{
   case"time":cfg.secs=+v;tCust=false;render();break;
   case"tcust":tCust=true;if(!cfg.secs)cfg.secs=60;render();break;
   case"mcust":mCust=true;if(!cfg.max)cfg.max=10;render();break;
-  case"help":info("¿Cómo se juega?","<p><b>⏱️ Por tiempo:</b> un equipo juega tarjetas una tras otra hasta que se acaba el tiempo, y después juega el otro. El reloj empieza a correr cuando se destapa la primera tarjeta.</p><p><b>🔁 Por turnos:</b> se juega una tarjeta por equipo, 1 a 1. Cada tarjeta tiene su propio tiempo, que empieza cuando se destapa.</p>");break;
+  case"help":info("Ayuda · General","<p><b>Cantidad de equipos:</b> de 2 a 8. Con más equipos cada ronda dura más.</p><p><b>⏱️ Por tiempo:</b> un equipo juega tarjetas una tras otra hasta que se acaba el tiempo, y después pasa solo al siguiente. El reloj empieza cuando se destapa la primera tarjeta. Ideal para grupos grandes y partidas rápidas.</p><p><b>🔁 Por turnos:</b> se juega una tarjeta por equipo, 1 a 1. Cada tarjeta tiene su propio tiempo, que empieza cuando se destapa. Ideal para ir más tranquilos.</p><p><b>Tiempo:</b> 30 a 60 seg va bien para adivinar rápido; 90 o 120 si quieren más margen.</p>");break;
+  case"helpe":info("Ayuda · Equipos","<p>Tocá el <b>ícono</b> para elegir otro, el <b>círculo de color</b> para cambiar el color del equipo, y escribí el <b>nombre</b> que quieras (hasta 14 letras).</p><p>Tip: elijan colores bien distintos para distinguir los equipos rápido en el marcador.</p>");break;
   case"helpm":info("Puntaje máximo","<p>El juego <b>no termina apenas un equipo llega</b> al puntaje. Se espera a que todos los equipos jueguen su turno (una ronda completa) y recién ahí se cuentan los puntos.</p><p>Si algún equipo llegó al puntaje máximo, <b>gana el que más puntos tenga</b>, aunque no haya sido el primero en llegar.</p><p>Si hay empate arriba, se juega otra ronda. Con <b>Sin límite</b> el juego termina cuando ustedes toquen FINALIZAR.</p>");break;
+  case"helpc":info("Ayuda · Categorías","<p>Tocá un cuadrado para <b>activarlo o desactivarlo</b>: si está a color, la categoría está activa; si está gris, no se usa.</p><p>Tiene que haber <b>al menos una</b> activa. Las tarjetas salen mezcladas de todas las activas, y cada tarjeta muestra de cuál es.</p><p>Tip: con una sola categoría el juego es más específico, por ejemplo solo telenovelas.</p>");break;
   case"info":info("Opciones elegidas",optsH());break;
   case"hist":info("Historial",histM());break;
   case"max":cfg.max=+v;mCust=false;render();break;
