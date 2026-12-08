@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<title>¡Dígalo con mímica!</title>
+<meta name="theme-color" content="#7048e8">
+
+<meta name="description" content="¡Dígalo con mímica! Juego en español para jugar en equipos con series, películas y telenovelas conocidas, por tiempo o por turnos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Dígalo con mímica!">
+<meta property="og:description" content="Juego en español para jugar en equipos con series, películas y telenovelas conocidas, por tiempo o por turnos.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="¡Dígalo con mímica!">
+<meta name="twitter:description" content="Juego en español para jugar en equipos con series, películas y telenovelas conocidas, por tiempo o por turnos.">
+<style>
+:root{--g:linear-gradient(135deg,#fff3bf,#ffd8e8 50%,#d0ebff);--card:#fff;--tx:#2b2140;--mut:#6f6685;--ac:#7048e8;--ok:#2b8a3e;--no:#e03131;--bd:#eadff7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:linear-gradient(135deg,#2b1b4a,#3b1f4f 50%,#12324a);--card:#2a2236;--tx:#f6f0ff;--mut:#b5abc8;--ac:#b197fc;--ok:#69db7c;--no:#ff8787;--bd:#43385a;color-scheme:dark}}
+:root[data-theme="dark"]{--g:linear-gradient(135deg,#2b1b4a,#3b1f4f 50%,#12324a);--card:#2a2236;--tx:#f6f0ff;--mut:#b5abc8;--ac:#b197fc;--ok:#69db7c;--no:#ff8787;--bd:#43385a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{color:var(--tx);font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px;background:radial-gradient(circle at 12% 18%,rgba(255,196,0,.35) 0 80px,transparent 81px),radial-gradient(circle at 90% 10%,rgba(255,80,140,.3) 0 110px,transparent 111px),radial-gradient(circle at 85% 88%,rgba(0,200,220,.32) 0 130px,transparent 131px),radial-gradient(circle at 8% 92%,rgba(130,90,250,.3) 0 100px,transparent 101px),var(--g);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><text x='10' y='40' font-size='28' opacity='.2'>🎭</text><text x='95' y='80' font-size='26' opacity='.2'>🍿</text><text x='25' y='145' font-size='28' opacity='.2'>🎬</text><text x='125' y='155' font-size='24' opacity='.2'>⭐</text></svg>")}
+main{max-width:520px;margin:0 auto;display:grid;gap:14px}
+button,input{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:8px 12px;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top h1{font-size:1.6rem;line-height:1.1;margin:4px 0}
+.tw{display:flex;flex-direction:column;align-items:flex-end;gap:4px}#teams{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.team{display:flex;gap:8px;align-items:center;padding:4px 6px 4px 12px;border-radius:999px;border:3px solid transparent;background:var(--tc);color:#fff;font-size:1rem;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.2);transition:transform .2s}.team.on{border-color:#fff;outline:3px solid var(--tc);transform:scale(1.07)}.team b{background:#fff;color:var(--tc);border-radius:999px;min-width:28px;text-align:center;padding:0 7px;font-size:1.1rem}
+.x{border:0;background:none;color:rgba(255,255,255,.85);padding:0 4px;font-size:.8rem}#addt{padding:4px 10px;font-size:.8rem}
+.lead{text-align:center;font-weight:600;font-size:1.15rem;margin:4px 0 12px}
+.cc{display:flex;align-items:center;gap:14px;width:100%;padding:22px 20px;margin-bottom:12px;border:0;border-radius:22px;color:#fff;font-size:1.5rem;font-weight:700;text-align:left;background:var(--cg);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cc>span{font-size:2.6rem}.cc small{display:block;font-size:.9rem;font-weight:400;opacity:.92;line-height:1.25;margin-top:2px}.cc:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.dur{margin:-2px 0 14px;background:var(--card);border-radius:16px;padding:12px;text-align:center;font-size:.9rem;color:var(--mut)}.chips{display:flex;gap:6px;margin-top:8px}.chips button{flex:1;padding:8px 4px;font-weight:600}.chips .sel{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tp{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:14px 18px;border:3px solid transparent;border-radius:20px;background:var(--tc);color:#fff;font-size:1.3rem;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.18)}.tp span{font-size:2rem}.tp b{margin-left:auto;background:#fff;color:var(--tc);border-radius:999px;padding:0 12px}.tp.sug{border-color:#fff;outline:3px solid var(--tc)}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bk{font-size:1.4rem;line-height:1;padding:6px 14px}.cn{font-size:1.2rem;font-weight:700;flex:1}
+.tm{font-size:1.5rem;font-weight:700;background:var(--card);border-radius:999px;padding:2px 14px;border:2px solid var(--ac)}
+.who{text-align:center;margin-bottom:12px;font-size:1.05rem}.who b{padding:4px 14px;border-radius:999px;border:2px solid var(--ac)}
+.tcard{position:relative;cursor:pointer;background:var(--card);border-radius:24px;border:4px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--cg);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 8px 0 rgba(0,0,0,.15);padding:44px 18px;min-height:210px;display:flex;align-items:center;justify-content:center;animation:pop .35s ease-out;overflow:hidden}
+@keyframes pop{from{transform:scale(.8) rotate(-3deg);opacity:0}}
+.tt{font-size:2rem;font-weight:700;text-align:center;line-height:1.2}.tt small{display:block;font-size:1.05rem;font-weight:400;color:var(--mut);margin-top:8px}
+.tcard.hid .tt{filter:blur(18px);user-select:none;pointer-events:none}.hint{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem}.tcard.hid .hint{display:flex}
+.res{display:flex;justify-content:center;gap:28px;margin-top:20px}
+.res button{width:84px;height:84px;border-radius:50%;font-size:2.4rem;line-height:1;padding:0;box-shadow:0 5px 0 rgba(0,0,0,.18)}.res button:disabled{opacity:.35;box-shadow:none;cursor:not-allowed}
+.dg button:last-child:nth-child(odd){grid-column:1/-1}
+.tcard.up::after{content:"⏰ ¡Se acabó el tiempo!";position:absolute;left:0;right:0;bottom:0;background:var(--no);color:#fff;font-weight:700;font-size:1.1rem;padding:10px;text-align:center}
+.res .ok{border-color:var(--ok);color:var(--ok)}.res .no{border-color:var(--no);color:var(--no)}
+.end{background:var(--card);border-radius:24px;padding:28px 18px;text-align:center;display:grid;gap:10px}.end h2{margin:0}.end .big{font-size:3.5rem}.end p{margin:0;font-size:1.15rem}.end button{padding:14px;font-size:1.1rem}
+details{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:10px 14px}summary{cursor:pointer;font-weight:600;color:var(--mut)}
+ul{list-style:none;margin:8px 0;padding:0}li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:.95rem}.mut{color:var(--mut);font-size:.9rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}.ov[hidden]{display:none}
+.md{background:var(--card);border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;display:grid;gap:12px}.md h2{margin:0;font-size:1.1rem}
+.ics{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;max-height:45vh;overflow-y:auto;overflow-x:hidden}.ics button{font-size:1.6rem;padding:6px;min-width:0}.ics .sel{border-color:var(--ac);background:var(--bd)}
+.md .r{display:flex;gap:8px;justify-content:flex-end}
+.res{gap:16px;align-items:center}.res .ps{width:64px;height:64px;font-size:1.7rem;border-color:var(--ac);color:var(--ac)}
+.tm.warn{background:var(--no);color:#fff;border-color:var(--no);animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.1)}}
+.tag{position:absolute;top:12px;left:16px;font-size:.85rem;font-weight:600;color:var(--mut)}
+.rk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--tc);color:#fff;font-weight:600;font-size:1.15rem}.rk b{margin-left:auto;background:#fff;color:var(--tc);border-radius:999px;padding:0 12px}.rk .md2{width:1.8rem;font-size:1.4rem}
+#fin{width:100%;padding:12px;font-size:1.05rem}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dg button{padding:30px 8px;font-size:1.7rem;font-weight:700;border-radius:20px;border:0;color:#fff;background:linear-gradient(135deg,#0ca678,#15aabf);box-shadow:0 6px 0 rgba(0,0,0,.18)}.dg button:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}.dg .sel{outline:4px solid var(--ac);outline-offset:2px}
+.tcard{aspect-ratio:3/4;min-height:0;width:min(100%,340px,calc((100dvh - 330px)*.75));min-width:220px;margin:0 auto;padding:28px 16px}.tt{font-size:1.9rem}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.mg .cc{flex-direction:column;justify-content:center;text-align:center;gap:10px;min-width:0;min-height:290px;margin:0;padding:18px 10px;font-size:1.4rem;overflow-wrap:anywhere}.mg .cc>span{font-size:3.4rem}.mg .cc small{font-size:.82rem;margin-top:6px}
+.tb{display:flex;gap:6px}.fl{height:.8em;width:auto;vertical-align:-.08em;margin-left:.25em;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}#fin{width:auto;padding:4px 10px;font-size:.8rem;border-color:var(--ac);color:var(--ac);font-weight:600}
+</style></head><body><main>
+<header class="top"><div style="display:flex;gap:8px;align-items:center"><h1>¡Dígalo con mímica!</h1><button id="th" aria-label="Cambiar entre modo claro y oscuro" style="padding:4px 8px">🌙</button></div><div class="tw"><div id="teams"></div><div class="tb"><button id="fin" hidden>🏆 Terminar</button><button id="addt">＋ Equipo</button></div></div></header>
+<section id="stage"></section>
+<details><summary>Historial</summary><ul id="hist"></ul><p class="mut" id="he">Todavía no se jugó ningún título.</p>
+<button id="reset">Reiniciar partida</button></details>
+</main>
+<div class="ov" id="ov" hidden><div class="md"><h2>Nuevo equipo</h2><input id="tn" maxlength="14" placeholder="Nombre del equipo"><div class="ics" id="ics"></div><div class="r"><button id="cx">Cancelar</button><button class="p" id="ok2">Agregar</button></div></div></div>
+<script>
+const D={
+"Series":"Los Simpson (The Simpsons)|Friends|Game of Thrones|Breaking Bad|Stranger Things|La Casa de Papel (Money Heist)|El Juego del Calamar (Squid Game)|The Walking Dead|Los Soprano (The Sopranos)|Merlina (Wednesday)|Sherlock|Casados con Hijos (Married with Children)|Padre de familia (Family Guy)|South Park|El Chavo del Ocho|Chespirito|Los Expedientes Secretos X (The X-Files)|Seinfeld|La Teoría del Big Bang (The Big Bang Theory)|Lost|Dr. House (House M.D.)|Grey's Anatomy|The Office|Peaky Blinders|Black Mirror|The Crown|Los Ángeles de Charlie (Charlie's Angels)|Mujeres Desesperadas (Desperate Housewives)|Sex and the City (Sexo en Nueva York)|Rick y Morty (Rick and Morty)|Bob Esponja (SpongeBob SquarePants)|Dragon Ball|Los Picapiedra (The Flintstones)|Los Jóvenes Titanes (Teen Titans)|El Príncipe del Rap de Bel-Air (The Fresh Prince of Bel-Air)|Hannah Montana|Los Hechiceros de Waverly Place (Wizards of Waverly Place)|Narcos|Vikings|The Mandalorian|Élite|Ted Lasso|Better Call Saul|Los Locos Addams (The Addams Family)|Cobra Kai|Dark|The Last of Us|La Casa del Dragón (House of the Dragon)|Succession|Bridgerton|Gambito de Dama (The Queen's Gambit)|Euphoria|Modern Family|Cómo Conocí a Tu Madre (How I Met Your Mother)|Dos hombres y medio (Two and a Half Men)|Sabrina, la bruja adolescente (Sabrina the Teenage Witch)|Buffy, la cazavampiros (Buffy the Vampire Slayer)|Dexter|Prison Break|Scooby-Doo|Los Pitufos (The Smurfs)|Pokémon|Naruto|Los Padrinos Mágicos (The Fairly OddParents)|Phineas y Ferb (Phineas and Ferb)|Hora de Aventura (Adventure Time)|Peppa Pig|Dora la Exploradora (Dora the Explorer)|Heidi|Mazinger Z|Los Caballeros del Zodiaco (Saint Seiya)|Sailor Moon|El Zorro|Mr. Bean|El Chapulín Colorado|Los Simuladores|Okupas|El Marginal|Poliladron|La Niñera (The Nanny)|Bluey|The Boys|Ozark|Chernobyl|Downton Abbey|Gilmore Girls|Sobrenatural (Supernatural)|Smallville|Star Trek|Guardianes de la Bahía (Baywatch)|El Auto Fantástico (Knight Rider)|MacGyver|Loki|WandaVision|Yellowstone|Fargo|Westworld|Los Años Maravillosos (The Wonder Years)|Todo el mundo odia a Chris (Everybody Hates Chris)|Zack y Cody: Gemelos en Acción (The Suite Life of Zack & Cody)|iCarly|Drake y Josh|Kenan y Kel|Los Thundermans|Narcos: México|Mindhunter|Hunter x Hunter|One Piece|Ataque a los Titanes (Attack on Titan)|Death Note|Los Supersónicos (The Jetsons)|Tom y Jerry (Tom and Jerry)|Looney Tunes|Las Chicas Superpoderosas (The Powerpuff Girls)|El Laboratorio de Dexter (Dexter's Laboratory)|Johnny Bravo|Ben 10",
+"Películas":"Titanic|El Rey León (The Lion King)|Toy Story|Buscando a Nemo (Finding Nemo)|Volver al Futuro (Back to the Future)|Mi Pobre Angelito (Home Alone)|Harry Potter|El Señor de los Anillos (The Lord of the Rings)|Los Vengadores (The Avengers)|Jurassic Park|Tiburón (Jaws)|E.T. el Extraterrestre|Rocky|Rápidos y Furiosos (Fast & Furious)|Piratas del Caribe (Pirates of the Caribbean)|Matrix|Gladiador (Gladiator)|Forrest Gump|Shrek|Frozen: El Reino del Hielo|Cars|Los Increíbles (The Incredibles)|Monsters, Inc.|Aladdín (Aladdin)|La Bella y la Bestia (Beauty and the Beast)|Pulp Fiction|El Padrino (The Godfather)|Los Cazafantasmas (Ghostbusters)|Star Wars|Indiana Jones|Misión Imposible (Mission: Impossible)|Batman: El Caballero de la Noche (The Dark Knight)|Spider-Man (El Hombre Araña)|Avatar|Top Gun|Dirty Dancing (Baile Caliente)|Ghost (La Sombra del Amor)|Mamma Mia!|Barbie|Oppenheimer|Coco|Intensamente (Inside Out)|Madagascar|Kung Fu Panda|Hércules (Hercules)|Mulán (Mulan)|Pinocho (Pinocchio)|Mary Poppins|El Mago de Oz (The Wizard of Oz)|Lo que el viento se llevó (Gone with the Wind)|Nueve Reinas|El Secreto de sus Ojos (The Secret in Their Eyes)|Relatos Salvajes (Wild Tales)|Esperando la Carroza|Mi Pobre Angelito 2 (Home Alone 2)|Atrápame si Puedes (Catch Me If You Can)|Náufrago (Cast Away)|Duro de Matar (Die Hard)|El Exterminador (The Terminator)|Alien: El Octavo Pasajero|Karate Kid|Los Goonies (The Goonies)|Grease (Brillantina)|Quisiera Ser Grande (Big)|La Máscara (The Mask)|Dos Tontos Muy Tontos (Dumb and Dumber)|Up: Una Aventura de Altura|Dumbo|Bambi|Blancanieves (Snow White)|La Cenicienta (Cinderella)|La Sirenita (The Little Mermaid)|Peter Pan|Alicia en el País de las Maravillas (Alice in Wonderland)|El Libro de la Selva (The Jungle Book)|Los 101 Dálmatas (101 Dalmatians)|La Dama y el Vagabundo (Lady and the Tramp)|Moana: Un Mar de Aventuras (Moana)|Enredados (Tangled)|Valiente (Brave)|Ratatouille|WALL-E|Soul|Luca|Encanto|Hotel Transylvania|Mi Villano Favorito (Despicable Me)|La Era de Hielo (Ice Age)|Río (Rio)|Happy Feet|Cómo entrenar a tu dragón (How to Train Your Dragon)|El Gato con Botas (Puss in Boots)|Super Mario Bros.|Pantera Negra (Black Panther)|Iron Man|Thor|Capitán América (Captain America)|Guardianes de la Galaxia (Guardians of the Galaxy)|Doctor Strange|Deadpool|La Mujer Maravilla (Wonder Woman)|Superman|Aquaman|Guasón (Joker)|X-Men|Hulk|Rambo|Tarzán|Kill Bill|Django sin cadenas (Django Unchained)|Intocable (The Intouchables)|La vida es bella (Life Is Beautiful)|Amélie|El Precio del Poder (Scarface)|Psicosis (Psycho)|El Resplandor (The Shining)|Eso (It)|El Exorcista (The Exorcist)|Scream|Chucky|El Juego del Miedo (Saw)|El Silencio de los Inocentes (The Silence of the Lambs)|King Kong|Godzilla|Transformers|Hombres de Negro (Men in Black)|Independence Day|Armageddon|Twister|Máxima Velocidad (Speed)|¿Qué pasó ayer? (The Hangover)|Chicas Malas (Mean Girls)|Legalmente Rubia (Legally Blonde)|El Diario de Bridget Jones (Bridget Jones's Diary)|Una Mujer Bonita (Pretty Woman)|Realmente Amor (Love Actually)|Diario de una Pasión (The Notebook)|Crepúsculo (Twilight)|Los Juegos del Hambre (The Hunger Games)|Las Crónicas de Narnia (The Chronicles of Narnia)|Charlie y la Fábrica de Chocolate (Charlie and the Chocolate Factory)|Matilda|Jumanji|Papá por Siempre (Mrs. Doubtfire)|Ace Ventura|Mad Max|Cadena Perpetua (The Shawshank Redemption)|El Club de la Pelea (Fight Club)|Origen (Inception)|Interestelar (Interstellar)|Gravedad (Gravity)|Parásitos (Parasite)|La La Land|Bohemian Rhapsody|Moulin Rouge|El Gran Showman (The Greatest Showman)|El Clan|Metegol (Underdogs)|Corazón de León|Los Pitufos (The Smurfs)|Garfield|Scooby-Doo|Bob Esponja: La Película|Ben-Hur|Spider-Man: Sin Camino a Casa (No Way Home)|Avatar: El Camino del Agua|Paddington|Cruella|Maléfica (Maleficent)|Pocahontas|Lilo y Stitch (Lilo & Stitch)|Hook: El Capitán Garfio",
+"Telenovelas":"Chiquititas|Rebelde Way|Floricienta|Patito Feo|Casi Ángeles|Muñeca Brava|Resistiré|Amor en Custodia|Los Roldán|Montecristo|Padre Coraje|Dulce Amor|Verano del 98|Son de Fierro|Los Exitosos Pells|Los Únicos|Lalola|Graduados|Violetta|Soy Luna|Sos mi Vida|Valientes|Esperanza Mía|Amor Mío|Argentina, Tierra de Amor y Venganza|Gasoleros|Mujeres de Nadie|Herederos de una Venganza|Alma Pirata|Rolando Rivas, Taxista|Los Ricos También Lloran 🇲🇽|La Usurpadora 🇲🇽|María la del Barrio 🇲🇽|Marimar 🇲🇽|Rosalinda 🇲🇽|Cuna de Lobos 🇲🇽|Rebelde 🇲🇽|Carrusel 🇲🇽|Carita de Ángel 🇲🇽|Teresa 🇲🇽|Rubí 🇲🇽|Esmeralda 🇲🇽|La Madrastra 🇲🇽|La Fea Más Bella 🇲🇽|Amigas y Rivales 🇲🇽|La Rosa de Guadalupe 🇲🇽|Mirada de Mujer 🇲🇽|Yo Soy Betty, la Fea 🇨🇴|Café con Aroma de Mujer 🇨🇴|Pasión de Gavilanes 🇨🇴|El Clon 🇧🇷|Rincón de Luz|Aliados|Vidas Robadas|Malparida|Soy Gitano|Educando a Nina|Quinceañera 🇲🇽|Cañaveral de Pasiones 🇲🇽|Soy tu Dueña 🇲🇽|Destilando Amor 🇲🇽|Alcanzar una Estrella 🇲🇽|Clase 406 🇲🇽|Amy, la Niña de la Mochila Azul 🇲🇽|Muchachitas 🇲🇽|Lazos de Amor 🇲🇽|Rosa Salvaje 🇲🇽|Corazón Salvaje 🇲🇽|Mañana es para Siempre 🇲🇽|Amor Real 🇲🇽|María Mercedes 🇲🇽|Pablo Escobar, el Patrón del Mal 🇨🇴|Cristal 🇻🇪|Topacio 🇻🇪|Kassandra 🇻🇪|Avenida Brasil 🇧🇷"
+};
+const ICON={"Series":"📺","Películas":"🎬","Telenovelas":"💔","Todas":"🎲"},G={"Series":"linear-gradient(135deg,#7048e8,#4dabf7)","Películas":"linear-gradient(135deg,#f76707,#fcc419)","Telenovelas":"linear-gradient(135deg,#e64980,#ff8787)","Todas":"linear-gradient(135deg,#0ca678,#7048e8)"};
+const IC=["🦁","🐯","🐼","🦊","🐸","🐵","🦄","🐲","🐶","🐱","🐨","🐧","🦉","🦅","🦈","🐙","🦖","🐊","🐻","🐺","🐴","🐷","🐮","🐰","🦜","🚀","⚡","🔥","⭐","🌟","👑","🌈","🍕","🍔","🌮","🍩","🍎","🍌","🍓","🧉","🎸","🥁","🎤","🎬","⚽","🏀","🎾","🏆","🎯","🎲","👻","👽","🤖","💀","🥳","😎","🦸","🧙","🏴‍☠️","💎","❤️","💙","💚","💜","🧡","🌻","🍀","❄️","🌙","☀️"];
+const PAL=["#e64980","#7048e8","#1c7ed6","#0ca678","#f08c00","#e8590c","#e03131","#15aabf"];
+const base=Object.keys(D),cats=[...base,"Todas"],L={},used={};base.forEach(c=>L[c]=D[c].split("|"));L.Todas=base.flatMap(c=>L[c]);cats.forEach(c=>used[c]=[]);
+const catOf=s=>base.find(c=>L[c].includes(s));
+let teams=[],turn=0,pt=0,mode=null,screen="mode",secs=60,tsecs=30,left=0,iv=null,rpts=0,cat=null,cur=null,rev=false,hist=[],pick=IC[0];
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+const fmt=s=>s>=120?"2 min":s+" s",stop=()=>{clearInterval(iv);iv=null},PT=()=>mode=="timed"?teams[pt]:teams[turn];
+/* guardado */
+const K="mimica_v1";
+function save(){try{localStorage.setItem(K,JSON.stringify({teams,hist:hist.slice(0,300),used,secs,tsecs,theme:document.documentElement.dataset.theme||null}))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;teams=o.teams||[];hist=o.hist||[];secs=o.secs||60;tsecs=o.tsecs===undefined?30:(+o.tsecs||0);if(o.used)cats.forEach(c=>{if(Array.isArray(o.used[c]))used[c]=o.used[c]});if(o.theme)document.documentElement.dataset.theme=o.theme}catch(e){}}
+/* sonido, vibración y pantalla encendida */
+let ac=null;function beep(f,d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+let wlk=null;async function wl(on){try{if(on&&!wlk&&navigator.wakeLock){wlk=await navigator.wakeLock.request("screen");wlk.addEventListener("release",()=>{wlk=null})}else if(!on&&wlk){await wlk.release();wlk=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")wl(screen=="play")});
+const V="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'>",FL={
+ MX:V+"<rect width='10' height='20' fill='#006847'/><rect x='10' width='10' height='20' fill='#fff'/><rect x='20' width='10' height='20' fill='#ce1126'/><circle cx='15' cy='10' r='2.6' fill='#8c6a2f'/></svg>",
+ CO:V+"<rect width='30' height='10' fill='#fcd116'/><rect y='10' width='30' height='5' fill='#003893'/><rect y='15' width='30' height='5' fill='#ce1126'/></svg>",
+ BR:V+"<rect width='30' height='20' fill='#009b3a'/><path d='M15 2L27 10L15 18L3 10Z' fill='#fedf00'/><circle cx='15' cy='10' r='4.2' fill='#002776'/></svg>",
+ VE:V+"<rect width='30' height='7' fill='#fcd116'/><rect y='7' width='30' height='6' fill='#00247d'/><rect y='13' width='30' height='7' fill='#cf142b'/><g fill='#fff'><circle cx='8' cy='10' r='.7'/><circle cx='11' cy='8.9' r='.7'/><circle cx='15' cy='8.5' r='.7'/><circle cx='19' cy='8.9' r='.7'/><circle cx='22' cy='10' r='.7'/></g></svg>"};
+const fl=s=>s.replace(/\p{RI}{2}/gu,m=>{const c=[...m].map(x=>String.fromCharCode(x.codePointAt(0)-127462+65)).join("");return FL[c]?`<img class="fl" alt="${c}" src="data:image/svg+xml,${encodeURIComponent(FL[c])}">`:m});
+function split(s){const m=s.match(/^(.*?)\s*\((.*)\)$/);return m?[m[1],m[2]]:[s,""]}
+function draw(c){cat=c;if(mode=="alt"){stop();left=tsecs}let r=L[c].filter(x=>!used[c].includes(x));if(!r.length){used[c]=[];r=L[c]}cur=r[Math.floor(Math.random()*r.length)];used[c].push(cur);rev=false;screen="play";render()}
+function startRound(i){pt=i;rpts=0;left=secs;stop();beep(30,.01);draw(cat)}
+function roundTimer(){stop();iv=setInterval(()=>{left--;const e=$("tm");if(e){e.textContent="⏱ "+left;e.classList.toggle("warn",left<=10)}
+ if(left>0&&left<=3)beep(880,.12);
+ if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}screen="end";render()}},1000)}
+function upd(){const e=$("tm");if(e){e.textContent="⏱ "+left;e.classList.toggle("warn",left<=10)}}
+function turnTimer(){stop();left=tsecs;upd();iv=setInterval(()=>{left--;upd();if(left>0&&left<=3)beep(880,.12);if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}const k=document.querySelector(".tcard"),y=$("y"),q=$("ps");if(k)k.classList.add("up");if(y)y.disabled=true;if(q)q.disabled=true}},1000)}
+function mark(ok){if(!rev)return;const t=PT();if(ok===true&&t){t.score++;rpts++}
+ hist.unshift({t:cur,ok,team:t?t.icon+" "+t.name:"—"});
+ if(mode=="alt"&&ok!==null&&teams.length)turn=(turn+1)%teams.length;draw(cat)}
+function doReset(){stop();teams.forEach(x=>x.score=0);hist=[];cat=cur=mode=null;screen="mode";turn=pt=0;cats.forEach(c=>used[c]=[]);render()}
+const bar=(l,x)=>`<div class="bar"><button class="bk" id="back" aria-label="Volver">←</button><div class="cn">${l}</div>${x||""}</div>`;
+function render(){
+ if(screen=="final"&&!teams.length)screen="mode";
+ $("fin").hidden=!teams.length||!hist.length||screen=="final";
+ $("teams").innerHTML=teams.map((x,i)=>`<div class="team ${i==(mode=="timed"&&screen!="pick"?pt:turn)?'on':''}" style="--tc:${x.color}"><span>${x.icon} ${esc(x.name)}</span><b>${x.score}</b><button class="x" data-d="${i}" aria-label="Quitar equipo">✕</button></div>`).join("");
+ let h="";
+ if(screen=="mode")h=`<p class="lead">¿Cómo quieren jugar?</p>
+<div class="mg"><button class="cc" style="--cg:linear-gradient(135deg,#0ca678,#15aabf)" data-m="timed"><span>⏱️</span><div>Por tiempo<small>Un equipo juega tarjetas hasta que se acabe el cronómetro y después pasa el otro</small></div></button>
+<button class="cc" style="--cg:linear-gradient(135deg,#e64980,#7048e8)" data-m="alt"><span>🔁</span><div>Por turnos<small>Una tarjeta por equipo, 1 a 1</small></div></button></div>
+`;
+ else if(screen=="dur")h=bar(mode=="alt"?"🔁 Por turnos":"⏱️ Por tiempo")+`<p class="lead">${mode=="alt"?"¿Cuánto tiempo tiene cada turno?":"¿Cuánto dura cada turno?"}</p><div class="dg">${(mode=="alt"?[15,30,45,60,0]:[30,60,90,120]).map(s=>`<button class="${s==(mode=="alt"?tsecs:secs)?'sel':''}" data-s="${s}">${s?fmt(s):"Sin tiempo"}</button>`).join("")}</div>`;
+ else if(screen=="cats")h=bar(mode=="timed"?"⏱️ Por tiempo · "+fmt(secs):"🔁 Por turnos"+(tsecs?" · "+fmt(tsecs):""))+`<p class="lead">Elegí una categoría</p>`+cats.map(c=>`<button class="cc" style="--cg:${G[c]}" data-c="${c}"><span>${ICON[c]}</span>${c=="Todas"?"Todas mezcladas":c}</button>`).join("");
+ else if(screen=="pick")h=bar(ICON[cat]+" "+cat)+`<p class="lead">¿Qué equipo juega?</p>`+(teams.length?teams.map((x,i)=>`<button class="tp ${i==turn?'sug':''}" style="--tc:${x.color}" data-t="${i}"><span>${x.icon}</span>${esc(x.name)}<b>${x.score}</b></button>`).join(""):`<p class="mut" style="text-align:center">Agregá al menos un equipo con ＋ Equipo</p>`);
+ else if(screen=="end"){const t=teams[pt],n=teams[(pt+1)%teams.length];h=`<div class="end"><div class="big">⏰</div><h2>¡Se acabó el tiempo!</h2><p>${t.icon} ${esc(t.name)} sumó <b>${rpts}</b> ${rpts==1?"punto":"puntos"}</p><button class="p" id="next">Sigue: ${n.icon} ${esc(n.name)}</button><button id="back">Cambiar categoría</button></div>`}
+ else if(screen=="final"){const so=[...teams].sort((a,b)=>b.score-a.score),mx=so[0].score,w=so.filter(x=>x.score==mx);
+  h=`<div class="end"><div class="big">🏆</div><h2>${w.length>1?"¡Empate!":"¡Ganó "+esc(w[0].name)+"!"}</h2>${so.map(x=>`<div class="rk" style="--tc:${x.color}"><span class="md2">${x.score==mx?"👑":""}</span><span>${x.icon} ${esc(x.name)}</span><b>${x.score}</b></div>`).join("")}<button class="p" id="again">Nueva partida</button><button id="cont">Seguir jugando</button></div>`}
+ else{const [a,b]=split(cur),t=PT();
+  h=bar(ICON[cat]+" "+(cat=="Todas"?"Todas mezcladas":cat),(mode=="timed"||tsecs)?`<div class="tm ${left<=10?'warn':''}" id="tm">⏱ ${left}</div>`:"")+`
+<div class="who">${t?`Le toca a <b style="background:${t.color};color:#fff;border-color:${t.color}">${t.icon} ${esc(t.name)}</b>`:'Agregá un equipo para sumar puntos'}</div>
+<div class="tcard hid" style="--cg:${G[cat]}">${cat=="Todas"?`<div class="tag">${ICON[catOf(cur)]} ${catOf(cur)}</div>`:""}<div class="tt">${fl(esc(a))}${b?`<small>(${esc(b)})</small>`:""}</div><div class="hint">👆 Tocá para ver</div></div>
+<div class="res"><button class="no" id="n" aria-label="No acertó" disabled>✘</button><button class="ps" id="ps" aria-label="Pasar" disabled>⏭</button><button class="ok" id="y" aria-label="Acertó" disabled>✔</button></div>`}
+ $("stage").innerHTML=h;
+ $("hist").innerHTML=hist.map(x=>`<li><span>${x.ok===null?'⏭':x.ok?'✔':'✘'} ${fl(esc(x.t))}</span><span class="mut">${esc(x.team)}</span></li>`).join("");
+ $("he").style.display=hist.length?"none":"block";
+ wl(screen=="play");save()}
+$("stage").onclick=e=>{
+ const k=e.target.closest(".tcard.hid");if(k){rev=true;k.classList.remove("hid");$("y").disabled=$("n").disabled=$("ps").disabled=false;if(mode=="alt"&&tsecs)turnTimer();else if(mode=="timed"&&!iv&&left>0)roundTimer();return}
+ const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+ if(d.m){mode=d.m;screen="dur";render()}
+ else if(d.s){if(mode=="alt")tsecs=+d.s;else secs=+d.s;screen="cats";render()}
+ else if(d.c){if(mode=="alt")draw(d.c);else{cat=d.c;screen="pick";render()}}
+ else if(d.t!==undefined)startRound(+d.t);
+ else if(b.id=="next"){turn=(pt+1)%teams.length;screen="pick";render()}
+ else if(b.id=="back"){stop();screen=({play:"cats",pick:"cats",end:"cats",cats:"dur",dur:"mode"})[screen];if(screen=="mode")mode=null;render()}
+ else if(b.id=="again")doReset();
+ else if(b.id=="cont"){screen="mode";mode=null;render()}
+ else if(b.id=="y")mark(true);else if(b.id=="n")mark(false);else if(b.id=="ps")mark(null)};
+$("fin").onclick=()=>{stop();screen="final";render()};
+$("teams").onclick=e=>{const d=e.target.dataset.d;if(d===undefined)return;teams.splice(+d,1);turn=pt=0;if(mode=="timed"&&(screen=="play"||screen=="end")){stop();screen="pick"}render()};
+function icons(){$("ics").innerHTML=IC.map(i=>`<button class="${i==pick?'sel':''}" data-i="${i}">${i}</button>`).join("")}
+$("addt").onclick=()=>{$("tn").value="";icons();$("ov").hidden=false;$("tn").focus()};
+$("ics").onclick=e=>{const b=e.target.closest("button");if(b){pick=b.dataset.i;icons()}};
+$("cx").onclick=()=>{$("ov").hidden=true};
+function addT(){const v=$("tn").value.trim()||"Equipo "+(teams.length+1);teams.push({name:v,icon:pick,score:0,color:PAL[teams.length%PAL.length]});$("ov").hidden=true;render()}
+$("ok2").onclick=addT;$("tn").onkeydown=e=>{if(e.key==="Enter")addT()};
+$("reset").onclick=()=>{if(confirm("¿Reiniciar puntajes e historial?"))doReset()};
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function th(){$("th").textContent=isDark()?"☀️":"🌙"}
+$("th").onclick=()=>{document.documentElement.dataset.theme=isDark()?"light":"dark";th();save()};
+load();th();render();
+</script></body></html>

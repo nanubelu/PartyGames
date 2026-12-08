@@ -1,1009 +1,133 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¡BASTA!</title>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juegos de fiesta</title>
+<meta name="description" content="Juegos para jugar en grupo desde el celular: mímica, ¡BASTA!, Impostor y Just Nanu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juegos de fiesta">
+<meta property="og:description" content="Juegos para jugar en grupo desde el celular: mímica, ¡BASTA!, Impostor y Just Nanu.">
+<meta name="theme-color" content="#7048e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --red: #E82020;
-    --red-dark: #B91C1C;
-    --blue: #1565C0;
-    --blue-light: #42A5F5;
-    --white: #FFFFFF;
-    --yellow: #FFD600;
-    --bg: #0D47A1;
-    --card-shadow: 0 8px 32px rgba(0,0,0,0.35);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
-    background-image:
-      radial-gradient(ellipse at 20% 20%, #1976D2 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 80%, #0A2E6E 0%, transparent 50%);
-    min-height: 100vh;
-    color: white;
-    overflow-x: hidden;
-  }
-
-  /* HEADER */
-  header {
-    text-align: center;
-    padding: 18px 16px 6px;
-    position: relative;
-  }
-  .logo {
-    font-family: 'Bangers', cursive;
-    font-size: clamp(52px, 12vw, 88px);
-    color: var(--yellow);
-    text-shadow:
-      4px 4px 0 var(--red),
-      8px 8px 0 rgba(0,0,0,0.3);
-    letter-spacing: 4px;
-    line-height: 1;
-    animation: logoIn 0.6s cubic-bezier(.175,.885,.32,1.275) both;
-  }
-  .logo span { color: var(--red); }
-  @keyframes logoIn {
-    from { transform: scale(0.4) rotate(-8deg); opacity: 0; }
-    to { transform: scale(1) rotate(0deg); opacity: 1; }
-  }
-
-  /* PLAYERS AREA */
-  #players-area {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    padding: 10px 16px;
-    min-height: 58px;
-  }
-
-  .player-chip {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 16px 7px 10px;
-    border-radius: 50px;
-    font-weight: 800;
-    font-size: 15px;
-    color: white;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
-    animation: chipIn 0.4s cubic-bezier(.175,.885,.32,1.275) both;
-    cursor: default;
-    position: relative;
-  }
-  @keyframes chipIn {
-    from { transform: scale(0); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-  .player-avatar {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.25);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 900;
-    border: 2px solid rgba(255,255,255,0.5);
-  }
-  .player-score {
-    background: rgba(0,0,0,0.2);
-    border-radius: 20px;
-    padding: 2px 9px;
-    font-size: 13px;
-    font-weight: 900;
-    margin-left: 4px;
-    min-width: 26px;
-    text-align: center;
-  }
-  .score-bump { animation: bump 0.4s cubic-bezier(.175,.885,.32,1.275); }
-  @keyframes bump {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.5); }
-    100% { transform: scale(1); }
-  }
-
-  /* ADD PLAYER BTN */
-  #add-player-btn {
-    display: flex; align-items: center; gap: 6px;
-    padding: 7px 18px;
-    border-radius: 50px;
-    background: rgba(255,255,255,0.12);
-    border: 2px dashed rgba(255,255,255,0.4);
-    color: rgba(255,255,255,0.8);
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800; font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  #add-player-btn:hover {
-    background: rgba(255,255,255,0.22);
-    border-color: rgba(255,255,255,0.7);
-    color: white;
-    transform: scale(1.05);
-  }
-  #add-player-btn .plus { font-size: 20px; line-height: 1; }
-
-  /* CARD AREA */
-  #card-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 12px 16px 20px;
-    gap: 16px;
-  }
-
-  .round-label {
-    font-family: 'Bangers', cursive;
-    font-size: 18px;
-    letter-spacing: 3px;
-    color: rgba(255,255,255,0.55);
-    text-transform: uppercase;
-  }
-
-  /* THE CARD */
-  #main-card {
-    width: min(360px, 92vw);
-    background: var(--red);
-    border-radius: 20px;
-    padding: 32px 28px 28px;
-    box-shadow: var(--card-shadow), inset 0 2px 0 rgba(255,255,255,0.15);
-    cursor: pointer;
-    position: relative;
-    transition: transform 0.15s, box-shadow 0.15s;
-    user-select: none;
-    border: 4px solid rgba(255,255,255,0.15);
-  }
-  #main-card:hover { transform: translateY(-4px) rotate(0.5deg); box-shadow: 0 16px 48px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.15); }
-  #main-card:active { transform: scale(0.97); }
-
-  .card-basta-logo {
-    font-family: 'Bangers', cursive;
-    font-size: 22px;
-    color: var(--yellow);
-    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
-    letter-spacing: 3px;
-    text-align: center;
-    margin-bottom: 18px;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .card-basta-logo::before,
-  .card-basta-logo::after {
-    content: '';
-    flex: 1;
-    height: 2px;
-    background: rgba(255,255,255,0.25);
-    border-radius: 2px;
-  }
-
-  .card-condition {
-    font-family: 'Nunito', sans-serif;
-    font-size: clamp(22px, 6vw, 30px);
-    font-weight: 900;
-    color: white;
-    text-align: center;
-    line-height: 1.25;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    min-height: 90px;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .card-tap-hint {
-    margin-top: 20px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  /* FLIP ANIMATION */
-  .card-flip { animation: cardFlip 0.5s cubic-bezier(.455,.03,.515,.955); }
-  @keyframes cardFlip {
-    0%   { transform: rotateY(0deg) scale(1); }
-    50%  { transform: rotateY(90deg) scale(0.9); opacity: 0.5; }
-    100% { transform: rotateY(0deg) scale(1); opacity: 1; }
-  }
-
-  /* BOTTOM BUTTONS ROW */
-  .bottom-btns {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  /* RESET BTN */
-  #reset-btn {
-    padding: 14px 24px;
-    background: rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.75);
-    border: 2px solid rgba(255,255,255,0.25);
-    border-radius: 50px;
-    font-family: 'Bangers', cursive;
-    font-size: 22px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  #reset-btn:hover {
-    background: rgba(232,32,32,0.3);
-    border-color: var(--red);
-    color: white;
-    transform: translateY(-2px);
-  }
-  #reset-btn:active { transform: scale(0.97); }
-
-  /* NEXT CARD BTN */
-  #next-btn {
-    padding: 14px 40px;
-    background: var(--yellow);
-    color: #1a1a1a;
-    border: none;
-    border-radius: 50px;
-    font-family: 'Bangers', cursive;
-    font-size: 24px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3), inset 0 2px 0 rgba(255,255,255,0.4);
-    transition: all 0.2s;
-  }
-  #next-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 28px rgba(0,0,0,0.4); }
-  #next-btn:active { transform: scale(0.97); }
-
-  /* ASSIGN MODAL */
-  .modal-overlay {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(6px);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    animation: fadeIn 0.2s ease;
-  }
-  .modal-overlay.visible { display: flex; }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .modal {
-    background: #1a3a6e;
-    border-radius: 24px;
-    padding: 28px 24px;
-    width: min(360px, 92vw);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
-    border: 2px solid rgba(255,255,255,0.1);
-    animation: modalIn 0.35s cubic-bezier(.175,.885,.32,1.275) both;
-  }
-  @keyframes modalIn {
-    from { transform: scale(0.7) translateY(40px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-  }
-
-  .modal h2 {
-    font-family: 'Bangers', cursive;
-    font-size: 28px;
-    letter-spacing: 2px;
-    text-align: center;
-    color: var(--yellow);
-    margin-bottom: 6px;
-  }
-  .modal .subtitle {
-    font-size: 13px;
-    color: rgba(255,255,255,0.55);
-    text-align: center;
-    margin-bottom: 20px;
-    font-weight: 600;
-  }
-
-  .assign-players-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-height: 280px;
-    overflow-y: auto;
-    margin-bottom: 16px;
-  }
-
-  .assign-player-btn {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 16px;
-    border-radius: 14px;
-    border: 2px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.07);
-    color: white;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800; font-size: 16px;
-    cursor: pointer;
-    transition: all 0.18s;
-  }
-  .assign-player-btn:hover {
-    background: rgba(255,255,255,0.18);
-    border-color: rgba(255,255,255,0.5);
-    transform: scale(1.03);
-  }
-  .assign-player-dot {
-    width: 24px; height: 24px; border-radius: 50%;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
-
-  .modal-cancel {
-    width: 100%;
-    padding: 12px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: rgba(255,255,255,0.6);
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700; font-size: 14px;
-    cursor: pointer;
-    transition: all 0.18s;
-  }
-  .modal-cancel:hover { background: rgba(255,255,255,0.14); color: white; }
-
-  /* ADD PLAYER MODAL */
-  #add-player-modal .modal { max-width: 340px; }
-  .modal-input-label {
-    font-size: 13px; font-weight: 700;
-    color: rgba(255,255,255,0.6);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .modal-input {
-    width: 100%;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.1);
-    border: 2px solid rgba(255,255,255,0.2);
-    color: white;
-    font-family: 'Nunito', sans-serif;
-    font-size: 18px; font-weight: 700;
-    outline: none;
-    margin-bottom: 18px;
-    transition: border-color 0.2s;
-  }
-  .modal-input:focus { border-color: var(--yellow); }
-  .modal-input::placeholder { color: rgba(255,255,255,0.3); }
-
-  .color-picker {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    margin-bottom: 22px;
-  }
-  .color-swatch {
-    width: 36px; height: 36px; border-radius: 50%;
-    border: 3px solid transparent;
-    cursor: pointer;
-    transition: all 0.18s;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
-  .color-swatch:hover { transform: scale(1.15); }
-  .color-swatch.selected {
-    border-color: white;
-    transform: scale(1.2);
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.3), 0 4px 12px rgba(0,0,0,0.4);
-  }
-
-  .modal-confirm {
-    width: 100%;
-    padding: 14px;
-    border-radius: 14px;
-    background: var(--yellow);
-    border: none;
-    color: #1a1a1a;
-    font-family: 'Bangers', cursive;
-    font-size: 22px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-bottom: 10px;
-  }
-  .modal-confirm:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
-
-  /* TOAST */
-  #toast {
-    position: fixed;
-    bottom: 30px; left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: rgba(30,30,30,0.95);
-    color: white;
-    padding: 12px 24px;
-    border-radius: 50px;
-    font-weight: 700; font-size: 15px;
-    transition: transform 0.3s cubic-bezier(.175,.885,.32,1.275);
-    z-index: 999;
-    white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    pointer-events: none;
-  }
-  #toast.show { transform: translateX(-50%) translateY(0); }
-
-  /* EMPTY STATE */
-  .no-players-hint {
-    font-size: 13px;
-    color: rgba(255,255,255,0.45);
-    font-weight: 600;
-    font-style: italic;
-  }
-
-  /* SCOREBOARD pulse */
-  .winner-flash {
-    animation: winnerFlash 0.6s ease;
-  }
-  @keyframes winnerFlash {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
+:root{
+  --bg:#fdf6ff;--bg2:#e9f2ff;--tx:#2b2140;--mut:#6f6685;--card:#ffffff;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1b1230;--bg2:#10253f;--tx:#f6f0ff;--mut:#b5abc8;--card:#2a2236;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--tx);
+  padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 10% 8%,rgba(255,196,0,.30) 0 90px,transparent 91px),
+    radial-gradient(circle at 92% 14%,rgba(255,80,140,.28) 0 120px,transparent 121px),
+    radial-gradient(circle at 88% 92%,rgba(0,200,220,.28) 0 140px,transparent 141px),
+    radial-gradient(circle at 6% 88%,rgba(130,90,250,.28) 0 110px,transparent 111px),
+    linear-gradient(135deg,var(--bg),var(--bg2));
+  background-attachment:fixed;
+}
+main{max-width:760px;margin:0 auto}
+header{text-align:center;padding:18px 0 22px}
+h1{margin:0;font-size:clamp(2rem,8vw,3.2rem);line-height:1.05;letter-spacing:.01em}
+header p{margin:10px auto 0;max-width:34ch;color:var(--mut);font-size:1.05rem}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.game{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  padding:22px 20px 18px;border-radius:26px;color:#fff;text-decoration:none;
+  background:var(--g);
+  box-shadow:0 8px 0 rgba(0,0,0,.18);
+  transition:transform .15s ease,box-shadow .15s ease;
+  overflow:hidden;
+}
+.game::after{ /* brillo decorativo */
+  content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
+  background:rgba(255,255,255,.14);pointer-events:none;
+}
+.game:hover{transform:translateY(-4px);box-shadow:0 12px 0 rgba(0,0,0,.18)}
+.game:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.game:focus-visible{outline:4px solid var(--tx);outline-offset:4px}
+.emoji{font-size:3.2rem;line-height:1}
+.game h2{margin:0;font-size:1.65rem;line-height:1.1}
+.game p{margin:0;font-size:1rem;line-height:1.35;opacity:.95}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.22)}
+.play{margin-top:auto;padding-top:6px;font-weight:700;font-size:1.05rem}
+noscript a{display:block;margin:8px 0;color:var(--tx)}
+@media (prefers-reduced-motion:reduce){.game{transition:none}}
 </style>
 </head>
 <body>
+<main>
+  <header>
+    <h1>🎉 Juegos de fiesta</h1>
+    <p>Elegí un juego, pasá el celular y que empiece la diversión.</p>
+  </header>
 
-<header>
-  <div class="logo">¡<span>B</span>ASTA!</div>
-</header>
+  <section class="grid" id="games" aria-label="Lista de juegos"></section>
 
-<!-- PLAYERS -->
-<div id="players-area">
-  <span class="no-players-hint" id="no-players-hint">Agregá jugadores para empezar →</span>
-  <button id="add-player-btn"><span class="plus">＋</span> Jugador</button>
-</div>
-
-<!-- CARD AREA -->
-<div id="card-area">
-  <div class="round-label" id="round-label">Ronda 1</div>
-
-  <div id="main-card">
-    <div class="card-basta-logo">¡BASTA!</div>
-    <div class="card-condition" id="card-condition">Tocá la carta para empezar 🎲</div>
-    <div class="card-tap-hint" id="card-hint">TAP PARA COMENZAR</div>
-  </div>
-
-  <div class="bottom-btns">
-    <button id="next-btn" style="display:none">→ SIGUIENTE CARTA</button>
-    <button id="reset-btn" style="display:none" onclick="confirmReset()">↺ RESETEAR</button>
-  </div>
-</div>
-
-<!-- RESET CONFIRM MODAL -->
-<div class="modal-overlay" id="reset-modal">
-  <div class="modal">
-    <h2>⚠️ RESETEAR</h2>
-    <div class="subtitle">¿Seguro que querés reiniciar todos los puntajes?</div>
-    <button class="modal-confirm" style="background:var(--red);color:white;margin-bottom:10px" onclick="doReset()">SÍ, RESETEAR TODO</button>
-    <button class="modal-cancel" onclick="closeResetModal()">Cancelar</button>
-  </div>
-</div>
-
-<!-- ASSIGN WINNER MODAL -->
-<div class="modal-overlay" id="assign-modal">
-  <div class="modal">
-    <h2>¿QUIÉN GANÓ? 🏆</h2>
-    <div class="subtitle" id="assign-subtitle">Seleccioná al ganador de esta ronda</div>
-    <div class="assign-players-list" id="assign-players-list"></div>
-    <button class="modal-cancel" onclick="closeAssignModal()">Cancelar</button>
-  </div>
-</div>
-
-<!-- ADD PLAYER MODAL -->
-<div class="modal-overlay" id="add-player-modal">
-  <div class="modal">
-    <h2>NUEVO JUGADOR</h2>
-    <div class="subtitle">Personalizá tu ficha</div>
-    <div class="modal-input-label">Nombre</div>
-    <input class="modal-input" id="player-name-input" type="text" placeholder="Tu nombre..." maxlength="16" autocomplete="off">
-    <div class="modal-input-label">Color</div>
-    <div class="color-picker" id="color-picker"></div>
-    <button class="modal-confirm" onclick="confirmAddPlayer()">¡AGREGAR!</button>
-    <button class="modal-cancel" onclick="closeAddPlayerModal()">Cancelar</button>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div id="toast"></div>
+  <noscript>
+    <a href="digalo-con-mimica.html">¡Dígalo con mímica!</a>
+    <a href="basta.html">¡BASTA!</a>
+    <a href="impostor.html">Impostor</a>
+    <a href="just-nanu.html">Just Nanu</a>
+  </noscript>
+</main>
 
 <script>
-// ===================== DATA =====================
-const CONDITIONS = [
-  "Nombres de cantantes femeninas",
-  "Marcas de refresco",
-  "Una película famosa",
-  "Frutas tropicales",
-  "Países de América Latina",
-  "Nombres de hombres",
-  "Nombres de mujeres",
-  "Animales del zoológico",
-  "Cosas que encontrás en una escuela",
-  "Marcas de ropa deportiva",
-  "Apellidos famosos",
-  "Comidas típicas latinoamericanas",
-  "Palabras en inglés que todos conocen",
-  "Personajes de caricaturas",
-  "Profesiones u oficios",
-  "Capitales del mundo",
-  "Instrumentos musicales",
-  "Cosas que hay en una cocina",
-  "Colores que existen",
-  "Actores o actrices de Hollywood",
-  "Marcas de autos",
-  "Géneros musicales",
-  "Cosas que se hacen en la playa",
-  "Nombres de presidentes latinoamericanos",
-  "Palabras que riman con 'amor'",
-  "Videojuegos populares",
-  "Platos típicos de México",
-  "Nombres de superhéroes",
-  "Cosas que vuelan",
-  "Deportes olímpicos",
-  "Animales del mar",
-  "Marcas de celulares",
-  "Postres o dulces",
-  "Cosas que hacés en el gimnasio",
-  "Canciones populares de reggaetón",
-  "Objetos de color rojo",
-  "Nombres de ríos del mundo",
-  "Cosas que hay en un hospital",
-  "Adjetivos en español",
-  "Personajes de telenovelas",
-  "Marcas de cerveza",
-  "Palabras que dan miedo",
-  "Cosas que hacés antes de dormir",
-  "Nombres de caricaturas japonesas",
-  "Ingredientes de pizza",
-  "Cosas que encontrás en el campo",
-  "Nombres de planetas o estrellas",
-  "Marcas de chocolates",
-  "Animales que pican",
-  "Objetos de color amarillo",
-  "Nombres de personajes de Disney",
-  "Cosas que hay en una farmacia",
-  "Géneros de películas",
-  "Nombres de futbolistas famosos",
-  "Cosas que son frías",
-  "Marcas de zapatillas",
-  "Palabras relacionadas con el amor",
-  "Platos típicos de Argentina",
-  "Cosas que pasan en una fiesta",
-  "Nombres de animales domésticos",
-  "Marcas de cosméticos",
-  "Cosas que se pueden reciclar",
-  "Nombres de países de Europa",
-  "Apodos o sobrenombres comunes",
-  "Cosas que se hacen de noche",
-  "Tipos de bailes o ritmos",
-  "Marcas de comida rápida",
-  "Elementos de la naturaleza",
-  "Cosas que hacés en verano",
-  "Personajes de Harry Potter",
-  "Marcas de café",
-  "Cosas que se llevan de campamento",
-  "Tipos de pasta",
-  "Nombres de actores argentinos",
-  "Palabras relacionadas con el fútbol",
-  "Tipos de flores",
-  "Cosas que hay en un supermercado",
-  "Nombres de personajes de Marvel",
-  "Palabras que empiezan con 'des'",
-  "Tipos de queso",
-  "Cosas que hacés en la playa",
-  "Nombres de programas de TV",
-  "Objetos de color verde",
-  "Marcas de galletas",
-  "Cosas que se ponen en un sándwich",
-  "Tipos de bebidas calientes",
-  "Nombres de animales que viven en el desierto",
-  "Palabras relacionadas con la tecnología",
-  "Cosas que hay en un parque",
-  "Tipos de dulces o caramelos",
-  "Nombres de cantantes de salsa",
-  "Cosas que se usan en la escuela",
-  "Tipos de transporte",
-  "Nombres de personajes de caricaturas de los 90s",
-  "Cosas que son suaves",
-  "Palabras relacionadas con el mar",
-  "Marcas de shampoo",
-  "Tipos de árboles",
-  "Cosas que un niño lleva a la escuela",
-  "Nombres de actores de telenovelas",
-  "Tipos de sopa",
-  "Cosas que hacés en invierno",
-  "Nombres de videojuegos de los 90s",
-  "Cosas que se pueden hacer con agua",
-  "Palabras que suenan chistosas",
-  "Tipos de pizza",
-  "Cosas que se ven en el cielo",
-  "Nombres de personajes de Star Wars",
-  // --- NUEVAS ---
-  "Cosas que hay en una ferretería",
-  "Nombres de países de Asia",
-  "Cosas que se hacen en un cumpleaños",
-  "Marcas de helado",
-  "Palabras relacionadas con el dinero",
-  "Tipos de condimentos o salsas",
-  "Cosas que hay en una biblioteca",
-  "Nombres de actores de acción",
-  "Tipos de zapatos o calzado",
-  "Cosas que hacés cuando estás aburrido",
-  "Nombres de animales que viven en la selva",
-  "Cosas que se hacen en el trabajo",
-  "Palabras en idioma inglés que todos usan",
-  "Tipos de torta o pastel",
-  "Cosas que hay en un avión",
-  "Nombres de ríos de América Latina",
-  "Tipos de bebidas alcohólicas",
-  "Cosas que hay en una ferretería",
-  "Palabras que se usan en el fútbol",
-  "Cosas que llevarías a una isla desierta",
-  "Nombres de personajes de videojuegos",
-  "Tipos de insectos",
-  "Cosas que hay en una farmacia",
-  "Palabras que riman con 'noche'",
-  "Marcas de galletitas o snacks",
-  "Nombres de pueblos o ciudades de Argentina",
-  "Cosas que se hacen el fin de semana",
-  "Tipos de carne",
-  "Palabras relacionadas con el clima",
-  "Cosas que hay en un cajón de cocina",
-  "Nombres de cantantes de cumbia",
-  "Tipos de hairdos o peinados",
-  "Cosas que se pueden hacer con papel",
-  "Nombres de personajes de la Biblia",
-  "Marcas de cereales",
-  "Palabras que expresan emociones",
-  "Cosas que se hacen en un viaje largo",
-  "Nombres de personajes de telenovelas brasileñas",
-  "Tipos de mariscos",
-  "Cosas que hay en un gimnasio",
-  "Palabras relacionadas con la escuela",
-  "Nombres de cantantes de rock en español",
-  "Cosas que son redondas",
-  "Tipos de pan",
-  "Palabras que describen el carácter de alguien",
-  "Cosas que se pueden hacer con la mano",
-  "Nombres de personajes de cuentos infantiles",
-  "Tipos de bebidas sin alcohol",
-  "Cosas que hay en un aeropuerto",
-  "Palabras que empiezan con 'pre'",
-  "Marcas de jugos o bebidas de caja",
-  "Cosas que hacés cuando estás triste",
-  "Nombres de actores latinoamericanos",
-  "Tipos de pescado",
-  "Cosas que hay en un baño",
-  "Palabras que suenan igual pero se escriben diferente",
-  "Nombres de cantantes de trap o rap",
-  "Cosas que hay en una mochila",
-  "Tipos de deportes acuáticos",
-  "Palabras que describen el tiempo",
-  "Nombres de personajes de 'El Chavo del 8'",
-  "Cosas que te ponés en el cuerpo",
-  "Tipos de vino",
-  "Cosas que hay en un shopping o centro comercial",
-  "Nombres de superheroínas",
-  "Palabras que empiezan con 'in'",
-  "Tipos de ensaladas",
-  "Cosas que hacés en la mañana",
-  "Nombres de canciones de los 2000s",
-  "Tipos de queso latinoamericano",
-  "Cosas que se hacen en una reunión de amigos",
-  "Nombres de personajes de Dragon Ball",
-  "Cosas que son cuadradas",
-  "Tipos de mate y tereré",
-  "Palabras relacionadas con las redes sociales",
-  "Nombres de países de África",
-  "Cosas que hay en una veterinaria",
-  "Tipos de postres fríos",
-  "Palabras que usan los jóvenes hoy",
-  "Nombres de cantantes brasileños famosos",
-  "Cosas que hay en un estadio de fútbol",
-  "Tipos de juegos de mesa",
-  "Palabras que describen algo muy grande",
-  "Nombres de personajes de Pokémon",
-  "Cosas que se hacen en Navidad",
-  "Tipos de arroz",
-  "Palabras relacionadas con la salud",
-  "Nombres de personajes de series de Netflix",
-  "Cosas que hay en un mercado o feria",
-  "Tipos de sport o disciplinas extremas",
-  "Palabras que riman con 'luna'",
-  "Nombres de DJs o productores musicales",
-  "Cosas que se hacen en Semana Santa",
-  "Tipos de aceite",
-  "Palabras que empiezan con 'sobre'",
-  "Nombres de personajes de One Piece",
-  "Cosas que hay en un barco",
-  "Tipos de legumbres o granos",
-  "Palabras que describen algo muy pequeño",
-  "Nombres de personajes de Naruto",
-  "Cosas que se hacen en el Día de los Muertos",
-  "Tipos de taco mexicano",
-  "Palabras que se usan en la cocina",
-  "Nombres de bailarines o coreógrafos famosos",
-  "Cosas que hay en una bodega o depósito",
-  "Tipos de música electrónica",
-  "Palabras que expresan sorpresa",
-  "Nombres de personajes de Los Simpsons",
-  "Cosas que hay en un parque de diversiones",
-  "Tipos de nueces o frutos secos",
-  "Palabras que describen colores en tonos oscuros",
-  "Nombres de comediantes latinoamericanos",
-  "Cosas que se hacen en una boda",
-  "Tipos de sushi",
-  "Palabras relacionadas con la música",
-  "Nombres de influencers o youtubers",
-  "Cosas que hay en una oficina",
-  "Tipos de pastas rellenas",
-  "Palabras que empiezan con 'ex'",
-  "Nombres de personajes de Avatar: La Leyenda de Aang",
-  "Cosas que se venden en una panadería",
-  "Tipos de helado o sabores",
-  "Palabras relacionadas con el espacio exterior",
-  "Nombres de personajes de Game of Thrones",
-  "Cosas que hay en una tienda de ropa",
-  "Tipos de asado o parrilla",
-  "Palabras que describen la personalidad de alguien",
-  "Nombres de actores de comedia latinoamericana",
-  "Cosas que hacés cuando llueve",
-  "Tipos de jabón o productos de limpieza",
-  "Palabras relacionadas con el internet",
-  "Nombres de personajes de Friends",
-  "Cosas que hay en una cancha de tenis",
-  "Tipos de cereales para desayuno",
-  "Palabras que empiezan con 'anti'",
-  "Nombres de personajes de Breaking Bad",
-  "Cosas que se llevan a un picnic",
-  "Tipos de frutas cítricas",
-  "Palabras que se dicen en una pelea",
-  "Nombres de cantantes de baladas",
-  "Cosas que hay en una biblioteca escolar",
-  "Tipos de monedas o billetes del mundo",
-  "Palabras relacionadas con la religión",
-  "Nombres de personajes de La Casa de Papel",
+/* Para sumar un juego nuevo: copiá su archivo .html a esta carpeta
+   y agregá un bloque más a esta lista. Nada más. */
+const GAMES = [
+  {
+    title: "¡Dígalo con mímica!",
+    emoji: "🎭",
+    desc: "Series, películas y telenovelas para actuar sin hablar. Por equipos, por tiempo o por turnos.",
+    href: "digalo-con-mimica.html",
+    tags: ["Equipos", "Cronómetro", "Mímica"],
+    grad: "linear-gradient(135deg,#7048e8,#e64980)"
+  },
+  {
+    title: "¡BASTA!",
+    emoji: "🛑",
+    desc: "Sale una consigna y todos tienen que responder rápido. El más veloz se lleva el punto.",
+    href: "basta.html",
+    tags: ["Puntajes", "Rápido", "Palabras"],
+    grad: "linear-gradient(135deg,#1565c0,#e82020)"
+  },
+  {
+    title: "Impostor",
+    emoji: "🕵️",
+    desc: "Todos ven la palabra secreta menos uno. Una pista por turno para descubrir quién es el impostor.",
+    href: "impostor.html",
+    tags: ["3 o más jugadores", "Pasá el celular", "Deducción"],
+    grad: "linear-gradient(135deg,#1a1213,#c4162a)"
+  },
+  {
+    title: "Just Nanu",
+    emoji: "🎲",
+    desc: "Cinco palabras al azar, elegí una y a jugar. Con temporizador y puntajes por equipo.",
+    href: "just-nanu.html",
+    tags: ["Equipos", "Temporizador", "Palabras"],
+    grad: "linear-gradient(135deg,#00b4a6,#7b2fff)"
+  }
 ];
 
-const COLORS = [
-  '#E53935','#D81B60','#8E24AA','#1E88E5','#00ACC1',
-  '#43A047','#F4511E','#F9A825','#6D4C41','#546E7A',
-  '#26A69A','#EC407A'
-];
-
-// ===================== STATE =====================
-let players = [];
-let currentCard = null;
-let round = 1;
-let usedCards = [];
-let selectedColor = COLORS[0];
-let gameStarted = false;
-
-// ===================== INIT =====================
-function init() {
-  renderColorPicker();
-  document.getElementById('main-card').addEventListener('click', onCardClick);
-  document.getElementById('next-btn').addEventListener('click', nextCard);
-  document.getElementById('add-player-btn').addEventListener('click', openAddPlayerModal);
-  document.getElementById('player-name-input').addEventListener('keydown', e => {
-    if (e.key === 'Enter') confirmAddPlayer();
-  });
-}
-
-// ===================== CARD LOGIC =====================
-function getRandomCard() {
-  if (usedCards.length >= CONDITIONS.length) usedCards = [];
-  const remaining = CONDITIONS.filter((_, i) => !usedCards.includes(i));
-  const idx = Math.floor(Math.random() * remaining.length);
-  const globalIdx = CONDITIONS.indexOf(remaining[idx]);
-  usedCards.push(globalIdx);
-  return CONDITIONS[globalIdx];
-}
-
-function onCardClick() {
-  if (!gameStarted) {
-    startGame();
-    return;
-  }
-  if (players.length === 0) {
-    showToast('¡Agregá jugadores primero! 👆');
-    return;
-  }
-  openAssignModal();
-}
-
-function startGame() {
-  gameStarted = true;
-  showNewCard(true);
-  document.getElementById('card-hint').textContent = 'TAP PARA ASIGNAR GANADOR';
-  document.getElementById('next-btn').style.display = 'block';
-  document.getElementById('reset-btn').style.display = 'block';
-}
-
-// ===================== RESET =====================
-function confirmReset() {
-  document.getElementById('reset-modal').classList.add('visible');
-}
-function closeResetModal() {
-  document.getElementById('reset-modal').classList.remove('visible');
-}
-function doReset() {
-  players.forEach(p => p.score = 0);
-  round = 1;
-  usedCards = [];
-  closeResetModal();
-  renderPlayers();
-  showNewCard(false);
-  showToast('🔄 ¡Puntajes reseteados! Nueva partida');
-}
-
-function showNewCard(skipAnim) {
-  currentCard = getRandomCard();
-  const cardEl = document.getElementById('main-card');
-  const condEl = document.getElementById('card-condition');
-
-  if (!skipAnim) {
-    cardEl.classList.add('card-flip');
-    setTimeout(() => cardEl.classList.remove('card-flip'), 500);
-  }
-
-  setTimeout(() => {
-    condEl.textContent = currentCard;
-  }, skipAnim ? 0 : 250);
-
-  document.getElementById('round-label').textContent = `Ronda ${round}`;
-}
-
-function nextCard() {
-  round++;
-  showNewCard(false);
-}
-
-// ===================== ASSIGN MODAL =====================
-function openAssignModal() {
-  if (players.length === 0) { showToast('¡Primero agregá jugadores! 👆'); return; }
-  const list = document.getElementById('assign-players-list');
-  list.innerHTML = '';
-  players.forEach(p => {
-    const btn = document.createElement('button');
-    btn.className = 'assign-player-btn';
-    btn.innerHTML = `<div class="assign-player-dot" style="background:${p.color}"></div>${p.name}`;
-    btn.onclick = () => assignPoint(p.id);
-    list.appendChild(btn);
-  });
-  document.getElementById('assign-modal').classList.add('visible');
-}
-
-function closeAssignModal() {
-  document.getElementById('assign-modal').classList.remove('visible');
-}
-
-function assignPoint(playerId) {
-  closeAssignModal();
-  const player = players.find(p => p.id === playerId);
-  if (!player) return;
-  player.score++;
-  renderPlayers();
-  showToast(`🏆 +1 punto para ${player.name}!`);
-
-  // bump score chip
-  setTimeout(() => {
-    const chips = document.querySelectorAll('.player-chip');
-    chips.forEach(chip => {
-      if (chip.dataset.id === String(playerId)) {
-        const scoreEl = chip.querySelector('.player-score');
-        scoreEl.classList.add('score-bump');
-        setTimeout(() => scoreEl.classList.remove('score-bump'), 400);
-      }
-    });
-  }, 100);
-
-  // Auto advance card after brief delay
-  setTimeout(() => {
-    round++;
-    showNewCard(false);
-  }, 1200);
-}
-
-// ===================== ADD PLAYER =====================
-function openAddPlayerModal() {
-  document.getElementById('player-name-input').value = '';
-  selectedColor = COLORS[players.length % COLORS.length];
-  renderColorPicker();
-  document.getElementById('add-player-modal').classList.add('visible');
-  setTimeout(() => document.getElementById('player-name-input').focus(), 300);
-}
-
-function closeAddPlayerModal() {
-  document.getElementById('add-player-modal').classList.remove('visible');
-}
-
-function confirmAddPlayer() {
-  const name = document.getElementById('player-name-input').value.trim();
-  if (!name) { showToast('¡Ingresá un nombre! 📝'); return; }
-  if (players.find(p => p.name.toLowerCase() === name.toLowerCase())) {
-    showToast('Ya existe un jugador con ese nombre'); return;
-  }
-
-  players.push({ id: Date.now(), name, color: selectedColor, score: 0 });
-  closeAddPlayerModal();
-  renderPlayers();
-  showToast(`✅ ¡${name} se unió al juego!`);
-}
-
-function renderPlayers() {
-  const area = document.getElementById('players-area');
-  const hint = document.getElementById('no-players-hint');
-
-  // Clear chips but keep button
-  const btn = document.getElementById('add-player-btn');
-  area.innerHTML = '';
-
-  if (players.length === 0) {
-    hint.style.display = '';
-    area.appendChild(hint);
-  }
-
-  players.forEach(p => {
-    const chip = document.createElement('div');
-    chip.className = 'player-chip';
-    chip.dataset.id = p.id;
-    chip.style.background = `linear-gradient(135deg, ${p.color}, ${darken(p.color)})`;
-    chip.innerHTML = `
-      <div class="player-avatar">${p.name[0].toUpperCase()}</div>
-      ${p.name}
-      <div class="player-score">${p.score}</div>
-    `;
-    area.appendChild(chip);
-  });
-
-  area.appendChild(btn);
-}
-
-function darken(hex) {
-  let c = hex.replace('#','');
-  if (c.length === 3) c = c.split('').map(x=>x+x).join('');
-  const num = parseInt(c, 16);
-  const r = Math.max(0, (num >> 16) - 40);
-  const g = Math.max(0, ((num >> 8) & 0xff) - 40);
-  const b = Math.max(0, (num & 0xff) - 40);
-  return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
-}
-
-// ===================== COLOR PICKER =====================
-function renderColorPicker() {
-  const cp = document.getElementById('color-picker');
-  cp.innerHTML = '';
-  COLORS.forEach(c => {
-    const sw = document.createElement('div');
-    sw.className = 'color-swatch' + (c === selectedColor ? ' selected' : '');
-    sw.style.background = c;
-    sw.onclick = () => { selectedColor = c; renderColorPicker(); };
-    cp.appendChild(sw);
-  });
-}
-
-// ===================== TOAST =====================
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
-}
-
-// ===================== CLOSE MODALS ON OVERLAY CLICK =====================
-document.getElementById('assign-modal').addEventListener('click', function(e) {
-  if (e.target === this) closeAssignModal();
-});
-document.getElementById('add-player-modal').addEventListener('click', function(e) {
-  if (e.target === this) closeAddPlayerModal();
-});
-
-document.getElementById('reset-modal').addEventListener('click', function(e) {
-  if (e.target === this) closeResetModal();
-});
-
-init();
+document.getElementById("games").innerHTML = GAMES.map(g => `
+  <a class="game" href="${g.href}" style="--g:${g.grad}">
+    <div class="emoji" aria-hidden="true">${g.emoji}</div>
+    <h2>${g.title}</h2>
+    <p>${g.desc}</p>
+    <div class="tags">${g.tags.map(t => `<span>${t}</span>`).join("")}</div>
+    <div class="play">Jugar →</div>
+  </a>`).join("");
 </script>
 </body>
 </html>

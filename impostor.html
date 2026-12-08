@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IMPOSTOR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0A0708;
+  --pit:#110B0C;
+  --panel:#1A1213;
+  --line:#2E1F21;
+  --blood:#C4162A;
+  --flare:#F03A46;
+  --bone:#F4EDE9;
+  --ash:#8C7A7C;
+  --dead:#4A3C3E;
+
+  --display:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --body:'Manrope', system-ui, -apple-system, sans-serif;
+  --mono:'Space Mono', 'Courier New', monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+html,body{height:100%}
+body{
+  background:var(--void);
+  color:var(--bone);
+  font-family:var(--body);
+  overflow-x:hidden;
+  overscroll-behavior:none;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(196,22,42,.22), transparent 60%),
+    radial-gradient(90% 50% at 50% 110%, rgba(196,22,42,.10), transparent 65%);
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+  background:repeating-linear-gradient(to bottom, rgba(255,255,255,.020) 0 1px, transparent 1px 3px);
+}
+
+/* ---------- shell ---------- */
+.app{position:relative;z-index:2;min-height:100dvh;display:flex;justify-content:center}
+.screen{
+  display:none;width:100%;max-width:480px;
+  padding:26px 20px 34px;
+  flex-direction:column;min-height:100dvh;
+}
+.screen.active{display:flex;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- type ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ash);
+}
+.eyebrow.red{color:var(--flare)}
+h1.logo{
+  font-family:var(--display);font-size:clamp(52px,17vw,86px);line-height:.86;
+  letter-spacing:.01em;text-transform:uppercase;margin:10px 0 0;
+}
+h1.logo span{color:var(--blood);display:inline-block}
+.tagline{color:var(--ash);font-size:13.5px;line-height:1.55;margin-top:14px;max-width:34ch}
+
+/* ---------- buttons ---------- */
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:17px 18px;border-radius:2px;
+  font-family:var(--display);font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--blood);color:#fff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;
+  transition:transform .12s ease, background .2s ease, opacity .2s ease;
+}
+.btn:active{transform:translateY(2px)}
+.btn.ghost{background:transparent;color:var(--bone);box-shadow:0 0 0 1px var(--line) inset}
+.btn.ghost:hover{box-shadow:0 0 0 1px var(--blood) inset;color:var(--flare)}
+.btn:disabled{opacity:.28;cursor:not-allowed;transform:none}
+.btn.sm{padding:13px;font-size:15px}
+:focus-visible{outline:2px solid var(--flare);outline-offset:3px}
+
+/* ---------- setup ---------- */
+.stack{display:flex;flex-direction:column;gap:12px}
+.spacer{flex:1;min-height:20px}
+
+.field{display:flex;gap:8px;margin-top:26px}
+.field input{
+  flex:1;background:var(--panel);border:1px solid var(--line);border-radius:2px;
+  padding:15px 14px;color:var(--bone);font-family:var(--body);font-size:16px;font-weight:600;
+}
+.field input::placeholder{color:#5D4B4D;font-weight:400}
+.field input:focus{outline:none;border-color:var(--blood)}
+.field button{
+  width:54px;background:var(--blood);border-radius:2px;
+  font-family:var(--display);font-size:26px;line-height:1;color:#fff;
+}
+.hint{font-family:var(--mono);font-size:11px;color:var(--flare);min-height:15px;margin-top:8px;letter-spacing:.04em}
+
+.roster{margin-top:6px;display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow-y:auto;padding-right:2px}
+.roster::-webkit-scrollbar{width:3px}
+.roster::-webkit-scrollbar-thumb{background:var(--line)}
+.player-row{
+  display:flex;align-items:center;gap:12px;background:var(--pit);
+  border-left:2px solid var(--blood);padding:12px 12px 12px 14px;
+}
+.player-row .num{font-family:var(--mono);font-size:11px;color:var(--ash);min-width:22px}
+.player-row .nm{flex:1;font-weight:700;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-row .rm{font-family:var(--mono);font-size:16px;color:var(--dead);padding:2px 6px}
+.player-row .rm:hover{color:var(--flare)}
+
+.empty{
+  border:1px dashed var(--line);padding:24px 18px;text-align:center;
+  font-size:13px;color:var(--ash);line-height:1.5;
+}
+
+.settings{margin-top:18px;border-top:1px solid var(--line)}
+.setting{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 2px;border-bottom:1px solid var(--line);
+  transition:opacity .2s;
+}
+.setting.dim{opacity:.45}
+.setting .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.switch{
+  position:relative;width:54px;height:28px;flex:0 0 auto;
+  border:1px solid var(--line);border-radius:2px;background:var(--pit);
+  transition:background .2s, border-color .2s;
+}
+.switch .knob{
+  position:absolute;top:3px;left:3px;width:20px;height:20px;background:var(--dead);
+  transition:transform .22s cubic-bezier(.5,0,.2,1), background .2s;
+}
+.switch[aria-checked="true"]{border-color:var(--blood);background:rgba(196,22,42,.16)}
+.switch[aria-checked="true"] .knob{transform:translateX(26px);background:var(--flare)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{
+  width:32px;height:32px;border:1px solid var(--line);border-radius:2px;
+  font-family:var(--display);font-size:18px;line-height:1;color:var(--bone);
+}
+.stepper button:hover{border-color:var(--blood);color:var(--flare)}
+.stepper .val{font-family:var(--display);font-size:22px;min-width:20px;text-align:center;color:var(--bone);transition:color .2s}
+.stepper .val.sug{color:var(--flare)}
+.setnote b{color:var(--flare);font-weight:700}
+.setnote{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ash);margin:9px 2px 13px;line-height:1.5}
+
+/* ---------- reveal grid ---------- */
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.title{font-family:var(--display);font-size:34px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.counter{font-family:var(--mono);font-size:12px;color:var(--ash);white-space:nowrap}
+.counter b{color:var(--flare)}
+.subline{color:var(--ash);font-size:13px;line-height:1.5;margin:12px 0 20px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;overflow-y:auto;padding-bottom:6px}
+.card{
+  position:relative;background:var(--panel);border:1px solid var(--line);border-radius:2px;
+  padding:18px 12px;min-height:76px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-weight:800;font-size:15px;text-align:center;line-height:1.2;
+  transition:border-color .2s, background .2s, transform .12s;
+  word-break:break-word;
+}
+.card:active{transform:scale(.97)}
+.card:hover{border-color:var(--blood)}
+.card .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ash)}
+.card.seen{background:#0D0909;border-color:#1C1314;color:var(--dead);pointer-events:none}
+.card.seen .tag{color:var(--dead)}
+.card.seen::after{
+  content:'';position:absolute;left:12px;right:12px;top:50%;height:1px;background:#241819;
+}
+
+/* ---------- modal ---------- */
+.modal{
+  position:fixed;inset:0;z-index:50;display:none;
+  background:rgba(6,4,5,.94);backdrop-filter:blur(6px);
+  padding:24px;align-items:center;justify-content:center;
+}
+.modal.open{display:flex;animation:fade .2s ease both}
+.sheet{width:100%;max-width:420px;display:flex;flex-direction:column;gap:20px;text-align:center}
+.who{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ash)}
+.who b{color:var(--bone)}
+
+.vault{
+  position:relative;border:1px solid var(--line);background:var(--pit);
+  padding:38px 20px;min-height:210px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  overflow:hidden;
+}
+.vault .corner{position:absolute;width:12px;height:12px;border:1px solid var(--blood)}
+.vault .c1{top:8px;left:8px;border-right:0;border-bottom:0}
+.vault .c2{top:8px;right:8px;border-left:0;border-bottom:0}
+.vault .c3{bottom:8px;left:8px;border-right:0;border-top:0}
+.vault .c4{bottom:8px;right:8px;border-left:0;border-top:0}
+
+.bars{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 22px;z-index:3}
+.bar{height:26px;background:#160E0F;border-left:3px solid var(--blood);transition:transform .5s cubic-bezier(.7,0,.2,1), opacity .4s}
+.bar:nth-child(1){width:84%}
+.bar:nth-child(2){width:62%;transition-delay:.06s}
+.bar:nth-child(3){width:74%;transition-delay:.12s}
+.vault.open .bar{transform:translateX(-135%);opacity:0}
+.vault .tapcue{
+  position:absolute;inset:0;z-index:4;display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--ash);
+  text-transform:uppercase;transition:opacity .25s;
+}
+.vault.open .tapcue{opacity:0}
+
+.slot{opacity:0;transform:scale(.92);transition:opacity .35s .25s, transform .45s .25s cubic-bezier(.2,1.3,.4,1)}
+.vault.open .slot{opacity:1;transform:none}
+.cat-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ash);margin-bottom:10px}
+.word{font-family:var(--display);font-size:clamp(34px,10vw,48px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.stamp{
+  font-family:var(--display);font-size:clamp(38px,12vw,54px);line-height:.9;text-transform:uppercase;
+  color:var(--flare);border:3px solid var(--flare);padding:8px 16px;transform:rotate(-5deg);
+  display:inline-block;
+}
+.note{font-size:12.5px;color:var(--ash);line-height:1.5;margin-top:14px}
+.note b{color:var(--bone)}
+.mates{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ash);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);line-height:2;
+}
+.mates b{color:var(--flare);font-size:13px;letter-spacing:.08em}
+
+/* ---------- play ---------- */
+.play-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:20px 0}
+.cat-big{
+  font-family:var(--display);font-size:clamp(44px,14vw,68px);line-height:.95;text-transform:uppercase;
+  text-wrap:balance;
+}
+.rule{width:44px;height:2px;background:var(--blood)}
+.starter{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--ash)}
+.starter b{color:var(--bone)}
+
+.panel{
+  border-top:1px solid var(--line);margin-top:8px;padding-top:14px;
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+}
+.panel.open{max-height:46vh;overflow-y:auto}
+.kill{
+  display:flex;align-items:center;gap:10px;width:100%;padding:11px 10px;
+  border-bottom:1px solid #170F10;font-weight:700;font-size:14.5px;text-align:left;
+}
+.kill .dot{width:7px;height:7px;background:var(--blood);border-radius:50%;flex:0 0 auto}
+.kill.out{color:var(--dead);text-decoration:line-through;text-decoration-color:var(--blood)}
+.kill.out .dot{background:var(--dead)}
+.kill .st{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--dead)}
+
+/* ---------- end ---------- */
+.reveal-box{border:1px solid var(--line);background:var(--pit);padding:26px 20px;text-align:center;margin:18px 0}
+.imp-list{font-family:var(--display);font-size:clamp(28px,8vw,38px);line-height:1.05;text-transform:uppercase;color:var(--flare);margin-top:6px}
+.word-was{font-family:var(--display);font-size:clamp(30px,9vw,42px);line-height:1;text-transform:uppercase;margin-top:6px}
+.divider{height:1px;background:var(--line);margin:20px 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ 1. SETUP ============ -->
+  <section class="screen active" id="s-setup">
+    <div class="eyebrow red">Juego de deducción social</div>
+    <h1 class="logo">IMPOS<span>TOR</span></h1>
+    <p class="tagline">Todos ven la palabra secreta. Uno solo ve la categoría. Una palabra por turno para probar que sabés — sin regalar la respuesta.</p>
+
+    <div class="field">
+      <input id="nameInput" type="text" placeholder="Nombre del jugador" autocomplete="off" maxlength="20">
+      <button id="addBtn" aria-label="Agregar jugador">+</button>
+    </div>
+    <div class="hint" id="setupHint"></div>
+
+    <div class="roster" id="roster"></div>
+
+    <div class="settings">
+      <div class="setting">
+        <span class="lbl">Impostores</span>
+        <div class="stepper">
+          <button id="impMinus" aria-label="Menos impostores">−</button>
+          <span class="val" id="impVal">1</span>
+          <button id="impPlus" aria-label="Más impostores">+</button>
+        </div>
+      </div>
+      <div class="setnote" id="impNote"></div>
+
+      <div class="setting" id="alliesRow">
+        <span class="lbl">Se conocen entre sí</span>
+        <button class="switch" id="alliesToggle" role="switch" aria-checked="false" aria-label="Los impostores se conocen entre sí"><span class="knob"></span></button>
+      </div>
+      <div class="setnote" id="alliesNote"></div>
+    </div>
+
+    <div class="spacer"></div>
+    <button class="btn" id="toReveal" disabled>Comenzar</button>
+  </section>
+
+  <!-- ============ 2. REVEAL ============ -->
+  <section class="screen" id="s-reveal">
+    <div class="head">
+      <div class="title">Tu carta</div>
+      <div class="counter"><b id="seenCount">0</b> / <span id="totalCount">0</span></div>
+    </div>
+    <p class="subline">Pasá el celular. Cada uno toca su nombre, mira en privado y vuelve a pasarlo.</p>
+    <div class="grid" id="grid"></div>
+    <div class="spacer"></div>
+    <button class="btn" id="startGame" disabled>Comenzar</button>
+  </section>
+
+  <!-- ============ 3. PLAY ============ -->
+  <section class="screen" id="s-play">
+    <div class="eyebrow red">La categoría es</div>
+    <div class="play-main">
+      <div class="cat-big" id="catBig">—</div>
+      <div class="rule"></div>
+      <div class="starter">Empieza <b id="starterName">—</b></div>
+    </div>
+    <div class="panel" id="killPanel"></div>
+    <div class="stack" style="margin-top:14px">
+      <button class="btn ghost sm" id="togglePanel">Eliminar jugadores</button>
+      <button class="btn" id="endGame">Terminar partida</button>
+    </div>
+  </section>
+
+  <!-- ============ 4. END ============ -->
+  <section class="screen" id="s-end">
+    <div class="eyebrow red">Fin de la ronda</div>
+    <div class="title" style="margin-top:8px">Se cayó la máscara</div>
+
+    <div class="reveal-box">
+      <div class="eyebrow" id="impLabel">El impostor era</div>
+      <div class="imp-list" id="impNames">—</div>
+      <div class="divider"></div>
+      <div class="eyebrow">La palabra era</div>
+      <div class="word-was" id="wordWas">—</div>
+      <div class="note" style="margin-top:12px">Categoría: <b id="catWas">—</b></div>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="stack">
+      <button class="btn" id="again">Otra ronda</button>
+      <button class="btn ghost" id="reset">Empezar de cero</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="who">Carta de <b id="modalName">—</b></div>
+    <div class="vault" id="vault">
+      <span class="corner c1"></span><span class="corner c2"></span>
+      <span class="corner c3"></span><span class="corner c4"></span>
+      <div class="slot" id="slot"></div>
+      <div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+      <div class="tapcue">Tocá para revelar</div>
+    </div>
+    <button class="btn" id="closeModal">Ocultar y pasar</button>
+  </div>
+</div>
+
+<script>
+/* ================= WORD BANK ================= */
+const BANK = {
+  "Animales":["León","Elefante","Jirafa","Pingüino","Delfín","Tiburón","Cocodrilo","Murciélago","Canguro","Camello","Lobo","Zorro","Águila","Búho","Serpiente","Tortuga","Mono","Panda","Caballo","Cebra","Rinoceronte","Hipopótamo","Ardilla","Erizo","Pulpo","Ballena","Gallina","Escorpión","Mariposa","Koala","Tigre","Leopardo","Puma","Gato","Perro","Conejo","Ratón","Vaca","Toro","Cerdo","Oveja","Cabra","Burro","Llama","Alpaca","Hormiga","Abeja","Araña","Mosquito","Cucaracha","Caracol","Rana","Sapo","Lagarto","Iguana","Camaleón","Loro","Tucán","Flamenco","Cisne","Pato","Gaviota","Cóndor","Avestruz","Foca","Nutria","Castor","Mapache","Zorrino","Oso polar","Jabalí","Ciervo","Alce","Hiena","Gorila","Chimpancé","Perezoso","Armadillo","Carpincho","Ornitorrinco","Medusa","Estrella de mar","Cangrejo","Langosta","Caballito de mar","Anguila","Piraña","Salmón","Trucha","Colibrí","Gorrión","Cuervo","Paloma","Halcón","Pavo real","Hurón","Comadreja","Topo","Murciélago vampiro","Suricata"],
+  "Comidas":["Asado","Empanada","Milanesa","Pizza","Hamburguesa","Sushi","Tacos","Ñoquis","Ravioles","Locro","Choripán","Ensalada","Tortilla","Paella","Lasaña","Panqueques","Flan","Helado","Alfajor","Facturas","Sándwich","Puré","Guiso","Pastel de papa","Pancho","Ramen","Medialuna","Tarta","Dulce de leche","Churros","Fideos","Arroz","Sopa","Pochoclo","Papas fritas","Nachos","Burrito","Ceviche","Arepa","Croquetas","Canelones","Sorrentinos","Bife de chorizo","Morcilla","Provoleta","Matambre","Vitel toné","Pastafrola","Budín","Torta","Cheesecake","Brownie","Galletitas","Yogur","Queso","Jamón","Huevo frito","Omelette","Tostadas","Mermelada","Miel","Manteca","Albóndigas","Polenta","Fainá","Tostado","Waffles","Donas","Muffin","Turrón","Chocolate","Caramelo","Ensalada de frutas","Arroz con leche","Budín de pan","Pollo al horno","Costillar","Guiso de lentejas","Pastel de carne","Tortilla de papas","Risotto","Curry","Falafel","Shawarma","Hummus","Pierogi","Strudel","Pan casero","Scones","Cereales","Granola","Barra de cereal","Sopa de calabaza","Fondue","Raviolón","Berenjenas al escabeche"],
+  "Deportes":["Fútbol","Básquet","Tenis","Vóley","Rugby","Natación","Boxeo","Atletismo","Ciclismo","Golf","Hockey","Handball","Surf","Esquí","Patinaje","Automovilismo","Karate","Judo","Escalada","Béisbol","Waterpolo","Gimnasia","Maratón","Pádel","Esgrima","Tiro con arco","Skate","Polo","Remo","Snowboard","Ping pong","Bádminton","Squash","Softbol","Críquet","Lucha libre","Taekwondo","Kickboxing","Triatlón","Salto en alto","Salto en largo","Lanzamiento de bala","Salto con garrocha","Buceo","Windsurf","Kitesurf","Rafting","Parapente","Paracaidismo","Puenting","Motocross","Rally","Fórmula 1","Vela","Canotaje","Curling","Patín artístico","Halterofilia","Crossfit","Yoga","Pilates","Spinning","Trekking","Montañismo","BMX","Futsal","Beach vóley","Billar","Bochas","Ajedrez","Dardos","Bowling","Sumo","Capoeira","Muay thai","Jiu-jitsu","Esquí acuático","Hípica","Salto ecuestre","Tiro deportivo","Carrera de obstáculos","Relevos","Decatlón","Natación sincronizada","Clavados","Ultramaratón","Orientación","Slackline"],
+  "Profesiones":["Médico","Bombero","Policía","Maestro","Abogado","Arquitecto","Panadero","Carpintero","Plomero","Electricista","Piloto","Astronauta","Enfermero","Veterinario","Periodista","Chef","Peluquero","Mecánico","Dentista","Cartero","Actor","Cantante","Fotógrafo","Programador","Contador","Jardinero","Pescador","Payaso","Diseñador","Taxista","Ingeniero","Científico","Psicólogo","Farmacéutico","Kinesiólogo","Nutricionista","Traductor","Escritor","Pintor","Escultor","Músico","Bailarín","Director de cine","Guionista","Editor","Locutor","Presentador","Modelo","Militar","Marinero","Agricultor","Apicultor","Albañil","Herrero","Sastre","Zapatero","Relojero","Joyero","Vendedor","Cajero","Mozo","Bartender","Repartidor","Colectivero","Guardavidas","Bibliotecario","Arqueólogo","Astrónomo","Geólogo","Biólogo","Químico","Físico","Matemático","Juez","Fiscal","Escribano","Detective","Guardia de seguridad","Barrendero","Niñera","Entrenador","Árbitro","Malabarista","Mago","Tatuador","Masajista","Óptico","Recepcionista","Azafata","Bombero forestal","Sommelier","Carnicero","Verdulero","Florista","Costurera","Soldador","Torneros","Camionero","Maquinista","Controlador aéreo","Paleontólogo","Meteorólogo"],
+  "Países":["Argentina","Brasil","Chile","Uruguay","México","España","Italia","Francia","Alemania","Japón","China","India","Egipto","Australia","Canadá","Rusia","Grecia","Portugal","Marruecos","Perú","Colombia","Noruega","Suiza","Turquía","Sudáfrica","Corea del Sur","Tailandia","Cuba","Islandia","Nueva Zelanda","Bolivia","Paraguay","Ecuador","Venezuela","Costa Rica","Panamá","Guatemala","Honduras","Nicaragua","El Salvador","República Dominicana","Puerto Rico","Jamaica","Haití","Estados Unidos","Reino Unido","Irlanda","Escocia","Países Bajos","Bélgica","Austria","Polonia","Hungría","Rumania","Ucrania","Suecia","Finlandia","Dinamarca","Croacia","Serbia","República Checa","Israel","Arabia Saudita","Emiratos Árabes","Irán","Irak","Pakistán","Bangladesh","Vietnam","Filipinas","Indonesia","Malasia","Singapur","Nepal","Mongolia","Kenia","Nigeria","Etiopía","Ghana","Senegal","Túnez","Argelia","Libia","Madagascar","Groenlandia","Luxemburgo","Mónaco","Bulgaria","Eslovenia","Eslovaquia","Lituania","Letonia","Estonia","Camboya","Sri Lanka","Jordania","Líbano","Catar","Kuwait","Uzbekistán","Tanzania"],
+  "Cosas de casa":["Heladera","Microondas","Licuadora","Aspiradora","Sillón","Almohada","Colchón","Espejo","Cortina","Lámpara","Ventilador","Escoba","Plancha","Tostadora","Cafetera","Cepillo de dientes","Toalla","Perchero","Alfombra","Despertador","Cuchillo","Tenedor","Sartén","Horno","Balde","Mesa ratona","Llave","Mantel","Botiquín","Pava","Mesa","Silla","Cama","Ropero","Cómoda","Estantería","Televisor","Control remoto","Lavarropas","Secarropas","Lavavajillas","Freezer","Batidora","Exprimidor","Olla","Cacerola","Colador","Tabla de picar","Rallador","Abrelatas","Sacacorchos","Cuchara","Plato","Vaso","Taza","Jarra","Bandeja","Servilleta","Repasador","Trapo de piso","Secador","Detergente","Esponja","Jabón","Shampoo","Papel higiénico","Inodoro","Ducha","Bañera","Bidet","Canilla","Enchufe","Interruptor","Foco","Vela","Cerradura","Timbre","Felpudo","Maceta","Cuadro","Ventana","Puerta","Persiana","Escalera","Termómetro","Tijera","Aguja","Hilo","Botón","Martillo","Destornillador","Pinza","Taladro","Manguera","Regadera","Cesto de basura","Tabla de planchar","Termo","Bombilla","Sifón","Extractor"],
+  "Películas y series":["Titanic","El Padrino","Matrix","Jurassic Park","Toy Story","El Rey León","Harry Potter","Star Wars","Avatar","Batman","Volver al futuro","Shrek","Frozen","Rápido y Furioso","El Señor de los Anillos","Los Simpson","Breaking Bad","Friends","Stranger Things","La Casa de Papel","Game of Thrones","El juego del calamar","The Office","Rocky","Tiburón","Coco","Up","Intensamente","Piratas del Caribe","Los Vengadores","Forrest Gump","Gladiador","El Exorcista","It","Psicosis","Alien","Terminator","Robocop","Indiana Jones","Rambo","Mad Max","Duro de matar","Misión Imposible","James Bond","Kill Bill","Pulp Fiction","El club de la pelea","Interestelar","El origen","Gravedad","Wall-E","Buscando a Nemo","Ratatouille","Monsters Inc","Los Increíbles","Cars","Madagascar","La Era de Hielo","Kung Fu Panda","Los Minions","El Grinch","Mi pobre angelito","Jumanji","Rey Arturo","La Momia","King Kong","Godzilla","El Resplandor","Scream","Actividad Paranormal","El Conjuro","Parasite","Joker","Deadpool","Black Panther","Spider-Man","Wonder Woman","Dr. House","Lost","Dark","Black Mirror","Peaky Blinders","Narcos","Sherlock","The Walking Dead","Rick y Morty","Padre de familia","Futurama","Pokémon","Dragon Ball","Los Caballeros del Zodíaco","El Chavo del 8","Floricienta","Casi Ángeles","La Casa de Mickey Mouse","Bob Esponja","Los Locos Addams","Merlina","La La Land","El Gran Hotel Budapest"],
+  "Instrumentos":["Guitarra","Piano","Violín","Batería","Flauta","Saxofón","Trompeta","Bajo","Arpa","Acordeón","Bandoneón","Ukelele","Chelo","Clarinete","Órgano","Armónica","Tambor","Xilófono","Pandereta","Maracas","Trombón","Sintetizador","Banjo","Gaita","Triángulo","Contrabajo","Timbal","Cajón","Charango","Platillos","Guitarra eléctrica","Teclado","Melódica","Oboe","Fagot","Corno francés","Tuba","Mandolina","Sitar","Balalaica","Laúd","Zampoña","Quena","Ocarina","Didgeridoo","Castañuelas","Güiro","Bongó","Conga","Vibráfono","Marimba","Celesta","Clavecín","Armonio","Theremin","Kalimba","Handpan","Bombo","Redoblante","Caja","Cencerro","Claves","Cabasa","Shaker","Sonajero","Gong","Campana","Carillón","Serrucho musical","Bandurria","Vihuela","Erhu","Koto","Shamisen","Tabla india","Djembé","Darbuka","Flauta traversa","Piccolo","Corneta","Fliscorno","Bajo eléctrico","Órgano Hammond","Caja de música","Silbato","Kazoo","Pandero","Timbaleta","Requinto"],
+  "Frutas y verduras":["Manzana","Banana","Frutilla","Sandía","Melón","Naranja","Limón","Uva","Ananá","Durazno","Pera","Cereza","Kiwi","Mango","Palta","Tomate","Lechuga","Zanahoria","Papa","Cebolla","Brócoli","Espinaca","Zapallo","Choclo","Pepino","Berenjena","Ajo","Morrón","Remolacha","Coliflor","Mandarina","Pomelo","Lima","Higo","Granada","Papaya","Maracuyá","Guayaba","Coco","Dátil","Ciruela","Damasco","Membrillo","Arándano","Frambuesa","Mora","Grosella","Níspero","Caqui","Chirimoya","Apio","Puerro","Rabanito","Nabo","Batata","Mandioca","Calabaza","Zucchini","Repollo","Repollo colorado","Acelga","Rúcula","Radicheta","Endivia","Alcaucil","Espárrago","Arveja","Poroto","Lenteja","Garbanzo","Chaucha","Hinojo","Perejil","Albahaca","Cilantro","Jengibre","Cúrcuma","Champiñón","Berro","Escarola","Aceituna","Almendra","Nuez","Avellana","Castaña","Maní","Pistacho","Pasa de uva","Ciruela seca","Tamarindo","Carambola","Lichi","Zapallito","Achicoria","Cebolla de verdeo","Kale","Palmito","Ají"],
+  "Transporte":["Auto","Bicicleta","Moto","Colectivo","Tren","Subte","Avión","Helicóptero","Barco","Submarino","Camión","Taxi","Patineta","Globo aerostático","Tranvía","Ambulancia","Cohete","Canoa","Velero","Cuatriciclo","Monopatín","Teleférico","Camioneta","Grúa","Tractor","Ferry","Trineo","Kayak","Motorhome","Patines","Triciclo","Carruaje","Carreta","Diligencia","Autobomba","Patrullero","Micro de larga distancia","Tren bala","Locomotora","Vagón","Góndola","Balsa","Lancha","Yate","Crucero","Portaaviones","Barcaza","Jet privado","Planeador","Ala delta","Paracaídas","Transbordador espacial","Segway","Silla de ruedas","Ascensor","Escalera mecánica","Camión de mudanza","Hormigonera","Excavadora","Topadora","Autoelevador","Karting","Moto de agua","Tuk tuk","Remís","Combi","Furgoneta","Limusina","Auto de carrera","Bicicleta plegable","Tándem","Zeppelin","Avioneta","Hidroavión","Rompehielos","Remolcador","Bote inflable","Gomón","Batiscafo","Rover lunar","Funicular","Trolebús","Carro de golf","Cinta transportadora","Camión cisterna","Coche cama"],
+  "Partes del cuerpo":["Cabeza","Rodilla","Codo","Hombro","Tobillo","Muñeca","Lengua","Nariz","Oreja","Pestaña","Ceja","Dedo","Uña","Talón","Cadera","Costilla","Columna","Corazón","Pulmón","Hígado","Estómago","Cerebro","Garganta","Mandíbula","Cuello","Espalda","Pantorrilla","Riñón","Diente","Mejilla","Cráneo","Frente","Sien","Párpado","Iris","Pupila","Labio","Encía","Paladar","Amígdalas","Mentón","Nuca","Clavícula","Bíceps","Tríceps","Antebrazo","Palma","Nudillo","Pulgar","Meñique","Índice","Axila","Pecho","Abdomen","Ombligo","Cintura","Muslo","Espinilla","Empeine","Planta del pie","Tendón","Músculo","Hueso","Vena","Arteria","Sangre","Piel","Pelo","Barba","Bigote","Vejiga","Intestino","Páncreas","Bazo","Tráquea","Esófago","Diafragma","Rótula","Fémur","Tibia","Omóplato","Médula","Nervio","Cartílago","Retina","Tímpano","Cuerdas vocales","Esqueleto","Cuero cabelludo","Lunar","Peca","Hoyuelo","Puño","Codo del tenista","Arco del pie"],
+  "Lugares":["Playa","Montaña","Desierto","Selva","Cine","Hospital","Escuela","Aeropuerto","Estadio","Museo","Biblioteca","Supermercado","Cárcel","Iglesia","Castillo","Cueva","Volcán","Isla","Cementerio","Peluquería","Farmacia","Gimnasio","Zoológico","Circo","Faro","Puerto","Hotel","Banco","Parque de diversiones","Estación de servicio","Bar","Restaurante","Cafetería","Panadería","Carnicería","Verdulería","Kiosco","Librería","Ferretería","Shopping","Feria","Mercado","Plaza","Parque","Cancha","Club","Boliche","Teatro","Casino","Hostel","Camping","Estación de tren","Terminal de micros","Peaje","Autopista","Túnel","Puente","Represa","Fábrica","Oficina","Taller","Garaje","Depósito","Comisaría","Juzgado","Municipalidad","Embajada","Universidad","Jardín de infantes","Laboratorio","Observatorio","Planetario","Acuario","Granja","Establo","Viñedo","Molino","Mina","Cantera","Oasis","Cañón","Valle","Colina","Pradera","Tundra","Iglú","Cabaña","Rascacielos","Ruinas","Pirámide","Templo","Monasterio","Catedral","Lavadero","Heladería","Pizzería","Parrilla","Sala de espera","Sótano","Altillo","Terraza","Balcón"],
+  "Ropa":["Remera","Pantalón","Camisa","Campera","Buzo","Zapatillas","Botas","Sandalias","Bufanda","Gorra","Sombrero","Guantes","Medias","Cinturón","Corbata","Traje","Vestido","Pollera","Short","Pijama","Malla","Chaleco","Piloto","Anteojos","Reloj","Aros","Collar","Mochila","Ojotas","Delantal","Jean","Jogging","Calza","Musculosa","Top","Blusa","Saco","Tapado","Poncho","Chalina","Gorro de lana","Vincha","Moño","Tiradores","Zoquetes","Zapatos","Mocasines","Borcegos","Alpargatas","Chatitas","Tacos","Pantuflas","Botines","Riñonera","Cartera","Billetera","Valija","Paraguas","Pulsera","Anillo","Cadenita","Peluca","Máscara","Barbijo","Casco","Antifaz","Salida de baño","Bata","Camisón","Enterito","Jardinero","Uniforme","Toga","Kimono","Sari","Kilt","Sombrero de paja","Boina","Bandana","Chomba","Suéter","Cárdigan","Rompeviento","Campera de cuero","Sobretodo","Chaleco salvavidas","Traje de neopreno","Guantes de boxeo","Bufanda de hincha","Gorro de baño","Ojotas de playa","Zapatillas de fútbol","Anteojos de sol","Mitones","Polainas","Cofia"],
+  "Tecnología":["Celular","Notebook","Tablet","Teclado","Mouse","Monitor","Impresora","Auriculares","Parlante","Cámara","Consola","Joystick","Router","Disco duro","Pendrive","Cargador","Drone","Smartwatch","Robot","Satélite","Inteligencia artificial","Bluetooth","Wifi","Micrófono","Webcam","Proyector","Escáner","Placa de video","Realidad virtual","Contraseña","Computadora","Placa madre","Procesador","Memoria RAM","Cable HDMI","Adaptador","Batería","Panel solar","GPS","Radio","Smart TV","Consola portátil","Realidad aumentada","Chatbot","Algoritmo","Base de datos","Servidor","La nube","Correo electrónico","Videollamada","Streaming","Podcast","Emoji","Meme","Hashtag","Aplicación","Navegador","Buscador","Antivirus","Firewall","Hacker","Bitcoin","Blockchain","Código QR","Huella digital","Reconocimiento facial","Asistente de voz","Auriculares inalámbricos","Cargador inalámbrico","Power bank","Impresora 3D","Microscopio","Sensor","Chip","Fibra óptica","Antena","Módem","Telescopio espacial","Videojuego","Emulador","Simulador","Firmware","Actualización","Copia de seguridad","Modo avión","Pantalla táctil","Lector de códigos","Alarma","Cámara de seguridad","Aire acondicionado","Termostato inteligente","Aspiradora robot","Patinete eléctrico","Auto eléctrico","Cargador solar","Tarjeta SIM","Cable USB","Ventilador de PC"],
+  "Personajes":["Superman","Batman","Spiderman","Iron Man","Hulk","Thor","Mujer Maravilla","Flash","Capitán América","Joker","Darth Vader","Mickey Mouse","Bob Esponja","Homero Simpson","Pikachu","Mario","Sonic","Goku","Naruto","Papá Noel","Drácula","Frankenstein","Cenicienta","Blancanieves","Peter Pan","Aladdín","Hércules","Rapunzel","Gollum","Yoda","Wolverine","Deadpool","Doctor Strange","Pantera Negra","Viuda Negra","Ojo de Halcón","Linterna Verde","Aquaman","Robin","Gatúbela","Harley Quinn","Thanos","Loki","Venom","Duende Verde","Sherlock Holmes","Don Quijote","Robin Hood","Tarzán","Mowgli","Simba","Nemo","Dory","Woody","Buzz Lightyear","Elsa","Ariel","Bella","Mulán","Pocahontas","Pinocho","Caperucita Roja","Los tres cerditos","Hansel y Gretel","El lobo feroz","La Bella Durmiente","Scooby Doo","Pedro Picapiedra","Bugs Bunny","Piolín","El Coyote","Tom y Jerry","Popeye","Garfield","Snoopy","Hello Kitty","Barbie","He-Man","Ash Ketchum","Charizard","Link","Zelda","Kirby","Donkey Kong","Luigi","Bowser","Pac-Man","Lara Croft","Gandalf","Frodo","Voldemort","Hermione","Dumbledore","Hagrid","Katniss","Neo","Jack Sparrow","Shrek","Burro de Shrek","Gru","Merlín","El Zorro"],
+  "Naturaleza y clima":["Lluvia","Tormenta","Nieve","Granizo","Arcoíris","Rayo","Trueno","Niebla","Viento","Tornado","Huracán","Terremoto","Tsunami","Sequía","Eclipse","Amanecer","Atardecer","Luna llena","Estrella fugaz","Cascada","Río","Lago","Glaciar","Bosque","Pantano","Marea","Ola de calor","Arena","Cráter","Aurora boreal","Sol","Luna","Nube","Cielo","Mar","Océano","Rocío","Escarcha","Helada","Ventisca","Chaparrón","Llovizna","Diluvio","Inundación","Avalancha","Erupción","Lava","Ceniza","Meteorito","Cometa","Galaxia","Vía Láctea","Agujero negro","Nebulosa","Solsticio","Primavera","Verano","Otoño","Invierno","Humedad","Brisa","Remolino","Espejismo","Duna","Iceberg","Fiordo","Arrecife de coral","Manglar","Sabana","Estepa","Cactus","Musgo","Hongo","Helecho","Roble","Sauce","Ombú","Palmera","Girasol","Rosa","Margarita","Orquídea","Trébol","Semilla","Raíz","Hoja","Tronco","Rama","Polen","Nido","Panal","Telaraña","Hormiguero","Madriguera","Bambú","Cardo","Enredadera","Rocas","Barro","Manantial"],
+  "Bebidas":["Agua","Café","Té","Mate","Jugo de naranja","Gaseosa","Cerveza","Vino","Champán","Whisky","Fernet","Vodka","Ron","Limonada","Batido","Licuado","Chocolatada","Smoothie","Té helado","Agua tónica","Sidra","Tequila","Sangría","Café con leche","Submarino","Soda","Aperitivo","Daiquiri","Mojito","Cortado","Leche","Jugo de manzana","Jugo de pomelo","Naranjada","Granizado","Milkshake","Frappé","Cappuccino","Espresso","Café helado","Té verde","Té de manzanilla","Mate cocido","Tereré","Chocolate caliente","Gin tonic","Cuba libre","Caipiriña","Piña colada","Margarita","Martini","Bloody Mary","Aperol","Vermut","Cognac","Brandy","Grappa","Licor","Absenta","Sake","Vino tinto","Vino blanco","Espumante","Cerveza artesanal","Kombucha","Agua con gas","Agua saborizada","Bebida energética","Bebida isotónica","Horchata","Ponche","Refresco de cola","Café descafeinado","Lágrima","Malteada","Jugo de tomate","Agua de coco","Té chai","Café irlandés","Anís","Licor de café","Amaretto","Cerveza negra","Vino rosado","Clericó","Jugo exprimido","Infusión de tilo","Té de boldo","Leche condensada","Batido de banana","Limonada con jengibre","Agua mineral"],
+  "Juegos y juguetes":["Truco","Uno","Monopoly","Jenga","Rompecabezas","Yo-yo","Trompo","Barrilete","Muñeca","Pelota","Cartas","Dados","Dominó","Escondidas","Rayuela","Ta-te-ti","Lego","Cubo Rubik","Bolitas","Metegol","Pool","Bowling","Dardos","Karaoke","Piñata","Hamaca","Tobogán","Cama elástica","Plastilina","Soga de saltar","Ludo","Damas","Backgammon","Batalla naval","Scrabble","Pictionary","Tabú","Póker","Blackjack","Bingo","Lotería","Ruleta","Generala","Chinchón","Escoba de 15","Mancala","Twister","Operando","Adivina quién","Simón dice","Piedra papel o tijera","La mancha","Poliladron","Elástico","Sillas musicales","Teléfono descompuesto","Veo veo","Ahorcado","Sudoku","Crucigrama","Sopa de letras","Solitario","Buscaminas","Tetris","Pinball","Autitos","Trencito","Peluche","Robot de juguete","Espada de juguete","Pistola de agua","Burbujero","Slime","Casa de muñecas","Cocinita","Caballito de madera","Sonajero","Bloques","Hot Wheels","Diábolo","Hula hula","Boomerang","Gomera","Balero","Payana","Sube y baja","Calesita","Globo","Máscara de superhéroe","Set de médico","Tren eléctrico","Circuito de autos","Muñeco de acción","Pelota antiestrés","Rompecabezas 3D","Ajedrez chino","Juego de té","Cubos de madera","Dominó de colores"]
+};
+
+/* ================= STATE ================= */
+const S = {
+  players: [],
+  impostors: 1,
+  impTouched: false, // true una vez que el usuario ajusta el número a mano
+  allies: false,   // los impostores ven quiénes son sus cómplices
+  roles: [],        // true = impostor
+  seen: new Set(),
+  out: new Set(),
+  word: '',
+  category: '',
+  starter: '',
+  current: -1
+};
+
+const $ = id => document.getElementById(id);
+const MAX = 50;
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function maxImpostors(){ return Math.max(1, S.players.length - 1); }
+// Sugerencia: 1 impostor hasta 6 jugadores, y uno más cada 4 jugadores extra
+function suggestedImpostors(){
+  const n = S.players.length;
+  if(n < 3) return 1;
+  return Math.min(maxImpostors(), Math.max(1, Math.ceil((n - 2) / 4)));
+}
+
+/* ================= SETUP ================= */
+function renderRoster(){
+  const r = $('roster');
+  if(!S.players.length){
+    r.innerHTML = '<div class="empty">Todavía no hay nadie en la mesa.<br>Agregá al menos 3 jugadores para arrancar.</div>';
+  } else {
+    r.innerHTML = S.players.map((p,i) =>
+      `<div class="player-row">
+         <span class="num">${String(i+1).padStart(2,'0')}</span>
+         <span class="nm"></span>
+         <button class="rm" data-i="${i}" aria-label="Sacar a ${p}">✕</button>
+       </div>`).join('');
+    r.querySelectorAll('.nm').forEach((el,i) => el.textContent = S.players[i]);
+    r.querySelectorAll('.rm').forEach(b => b.onclick = () => {
+      S.players.splice(+b.dataset.i, 1);
+      syncSetup();
+    });
+  }
+  const ok = S.players.length >= 3;
+  $('toReveal').disabled = !ok;
+  $('toReveal').textContent = 'Comenzar';
+}
+function syncSetup(){
+  if(!S.impTouched) S.impostors = suggestedImpostors();
+  S.impostors = Math.min(S.impostors, maxImpostors());
+  if(S.impostors < 1) S.impostors = 1;
+  $('impVal').textContent = S.impostors;
+  const n = S.players.length;
+  const note = $('impNote');
+  if(n < 2){
+    note.textContent = 'Agregá jugadores para poder sumar impostores.';
+    $('impVal').classList.remove('sug');
+  } else {
+    const sug = suggestedImpostors();
+    const inocentes = n - S.impostors;
+    note.innerHTML = `Sugerido para ${n}: <b>${sug}</b> · Máximo ${maxImpostors()} · `
+      + `Quedan ${inocentes} con la palabra`;
+    $('impVal').classList.toggle('sug', S.impostors === sug);
+  }
+  $('alliesToggle').setAttribute('aria-checked', S.allies ? 'true' : 'false');
+  $('alliesRow').classList.toggle('dim', S.impostors < 2);
+  $('alliesNote').textContent = S.impostors < 2
+    ? 'Sirve a partir de 2 impostores.'
+    : (S.allies
+        ? 'Cada impostor ve los nombres de sus cómplices.'
+        : 'Cada impostor juega a ciegas: no sabe quiénes son los otros.');
+  renderRoster();
+}
+function addPlayer(){
+  const inp = $('nameInput');
+  const name = inp.value.trim().replace(/\s+/g,' ');
+  const hint = $('setupHint');
+  if(!name){ hint.textContent = 'Escribí un nombre primero.'; return; }
+  if(S.players.length >= MAX){ hint.textContent = `Tope de ${MAX} jugadores.`; return; }
+  if(S.players.some(p => p.toLowerCase() === name.toLowerCase())){
+    hint.textContent = 'Ese nombre ya está en la lista.'; return;
+  }
+  S.players.push(name);
+  inp.value = ''; hint.textContent = '';
+  syncSetup();
+  $('roster').scrollTop = $('roster').scrollHeight;
+  inp.focus();
+}
+$('addBtn').onclick = addPlayer;
+$('nameInput').addEventListener('keydown', e => { if(e.key === 'Enter') addPlayer(); });
+$('alliesToggle').onclick = () => { S.allies = !S.allies; syncSetup(); };
+$('impMinus').onclick = () => { if(S.impostors > 1){ S.impostors--; S.impTouched = true; syncSetup(); } };
+$('impPlus').onclick = () => {
+  if(S.impostors < maxImpostors()){ S.impostors++; S.impTouched = true; syncSetup(); }
+  else if(S.players.length < 2) $('setupHint').textContent = 'Primero agregá jugadores.';
+  else $('setupHint').textContent = `Con ${S.players.length} jugadores el tope es ${maxImpostors()}: alguien tiene que saber la palabra.`;
+};
+
+/* ================= DEAL ================= */
+function deal(){
+  const cats = Object.keys(BANK);
+  S.category = cats[Math.floor(Math.random()*cats.length)];
+  const words = BANK[S.category];
+  S.word = words[Math.floor(Math.random()*words.length)];
+
+  const n = S.players.length;
+  const idx = [...Array(n).keys()];
+  for(let i = idx.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  S.roles = Array(n).fill(false);
+  idx.slice(0, S.impostors).forEach(i => S.roles[i] = true);
+  S.starter = S.players[Math.floor(Math.random()*n)];
+  S.seen.clear();
+  S.out.clear();
+}
+function renderGrid(){
+  const g = $('grid');
+  g.innerHTML = S.players.map((p,i) =>
+    `<button class="card${S.seen.has(i) ? ' seen' : ''}" data-i="${i}">
+       <span class="nm"></span>
+       <span class="tag">${S.seen.has(i) ? 'Listo' : 'Tocar'}</span>
+     </button>`).join('');
+  g.querySelectorAll('.card').forEach((c,i) => {
+    c.querySelector('.nm').textContent = S.players[i];
+    c.onclick = () => openCard(i);
+  });
+  $('seenCount').textContent = S.seen.size;
+  $('totalCount').textContent = S.players.length;
+  const done = S.seen.size === S.players.length;
+  $('startGame').disabled = !done;
+  $('startGame').textContent = done ? 'Comenzar' : `Faltan ${S.players.length - S.seen.size}`;
+}
+
+/* ================= MODAL ================= */
+function openCard(i){
+  S.current = i;
+  $('modalName').textContent = S.players[i];
+  const slot = $('slot');
+  if(S.roles[i]){
+    const mates = S.players.filter((_,j) => S.roles[j] && j !== i);
+    const matesHtml = (S.allies && mates.length)
+      ? `<div class="mates">Cómplices<br><b>${mates.map(escapeHtml).join(' · ')}</b></div>`
+      : '';
+    slot.innerHTML = `<div class="stamp">Impostor</div>
+      <div class="note">La categoría es <b>${escapeHtml(S.category)}</b>.<br>Disimulá y descubrí la palabra.</div>
+      ${matesHtml}`;
+  } else {
+    slot.innerHTML = `<div class="cat-label">${escapeHtml(S.category)}</div>
+      <div class="word">${escapeHtml(S.word)}</div>`;
+  }
+  $('vault').classList.remove('open');
+  $('modal').classList.add('open');
+}
+$('vault').onclick = () => $('vault').classList.add('open');
+$('closeModal').onclick = () => {
+  if($('vault').classList.contains('open')) S.seen.add(S.current);
+  $('modal').classList.remove('open');
+  renderGrid();
+};
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ================= PLAY ================= */
+function renderKills(){
+  const p = $('killPanel');
+  p.innerHTML = S.players.map((n,i) =>
+    `<button class="kill${S.out.has(i) ? ' out' : ''}" data-i="${i}">
+       <span class="dot"></span><span class="nm"></span>
+       <span class="st">${S.out.has(i) ? 'Fuera' : ''}</span>
+     </button>`).join('');
+  p.querySelectorAll('.kill').forEach((b,i) => {
+    b.querySelector('.nm').textContent = S.players[i];
+    b.onclick = () => { S.out.has(i) ? S.out.delete(i) : S.out.add(i); renderKills(); };
+  });
+}
+
+/* ================= FLOW ================= */
+$('toReveal').onclick = () => { deal(); renderGrid(); go('s-reveal'); };
+$('startGame').onclick = () => {
+  $('catBig').textContent = S.category;
+  $('starterName').textContent = S.starter;
+  $('killPanel').classList.remove('open');
+  $('togglePanel').textContent = 'Eliminar jugadores';
+  renderKills();
+  go('s-play');
+};
+$('togglePanel').onclick = () => {
+  const open = $('killPanel').classList.toggle('open');
+  $('togglePanel').textContent = open ? 'Ocultar lista' : 'Eliminar jugadores';
+};
+$('endGame').onclick = () => {
+  const imps = S.players.filter((_,i) => S.roles[i]);
+  $('impLabel').textContent = imps.length > 1 ? 'Los impostores eran' : 'El impostor era';
+  $('impNames').textContent = imps.join(' · ');
+  $('wordWas').textContent = S.word;
+  $('catWas').textContent = S.category;
+  go('s-end');
+};
+$('again').onclick = () => { deal(); renderGrid(); go('s-reveal'); };
+$('reset').onclick = () => {
+  S.players = []; S.impostors = 1; S.impTouched = false; S.allies = false;
+  S.seen.clear(); S.out.clear();
+  $('nameInput').value = ''; $('setupHint').textContent = '';
+  syncSetup(); go('s-setup');
+};
+
+syncSetup();
+</script>
+</body>
+</html>
