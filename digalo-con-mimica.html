@@ -51,21 +51,25 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seg button{padding:12px 6px;border-radius:16px;border:3px solid var(--bd);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}.seg button span{font-size:1.8rem}.seg .sel{background:var(--ac);border-color:var(--ac);color:#fff}
 .note{margin:8px 0 2px;font-size:.88rem;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{flex:1 0 auto;min-width:62px;padding:10px 8px;font-weight:600;border-radius:14px}.chips .sel{background:var(--ac);color:#fff;border-color:var(--ac)}
-.tr{display:flex;gap:10px;align-items:center;margin:8px 0}.ib{width:54px;height:54px;flex:0 0 auto;padding:0;font-size:1.8rem;border-radius:16px;border:3px solid var(--tc)}
+.tr{display:flex;gap:10px;align-items:center;margin:8px 0}.ib{width:54px;height:54px;flex:0 0 auto;padding:0;font-size:2.2rem;border:0;background:transparent;border-radius:16px}
 .ni{flex:1;min-width:0;padding:12px;font-size:1.05rem;font-weight:600;border-radius:14px;border:3px solid var(--bd)}.ni:focus{outline:none;border-color:var(--tc)}
 .sqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.sq{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;border:0;border-radius:20px;color:#fff;background:var(--cg);font-weight:700;font-size:.95rem;line-height:1.1;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.18);filter:grayscale(1) opacity(.5);transition:filter .15s,transform .1s}
-.sq .e{font-size:2.3rem;line-height:1}.sq .ck{position:absolute;top:6px;right:8px;display:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b8a3e;font-size:.8rem;line-height:22px}
+.sq{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;border:0;border-radius:20px;color:#fff;background:var(--cg);font-weight:700;font-size:1.02rem;line-height:1.1;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.18);filter:grayscale(1) opacity(.5);transition:filter .15s,transform .1s}
+.sq .e{font-size:2.5rem;line-height:1}.sq .ck{position:absolute;top:6px;right:8px;display:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b8a3e;font-size:.8rem;line-height:22px}
 .sq.on{filter:none}.sq.on .ck{display:block}.sq:active{transform:translateY(3px)}
+.lh{display:flex;align-items:center;justify-content:space-between}.q{width:34px;height:34px;border-radius:50%;padding:0;font-weight:700;font-size:1.1rem;border-color:var(--ac);color:var(--ac)}
+.ci{width:100%;margin-top:8px;padding:10px 12px;font-size:1.1rem;font-weight:600;border-radius:14px;border:3px solid var(--ac)}
+.hb{padding:6px 12px;font-size:.9rem;font-weight:600;border-color:var(--ac);color:var(--ac)}
+.ib2{display:grid;gap:6px;font-size:1rem}.ib2 div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding:5px 0}.ib2 span:first-child{color:var(--mut)}.ib2 b{text-align:right}
 .sb{position:sticky;bottom:10px;z-index:3;padding-top:4px}
 /* ---------- juego ---------- */
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.tl{display:flex;gap:8px;align-items:center}.top h1{font-size:1.25rem;line-height:1.1;margin:4px 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.tl{display:flex;gap:8px;align-items:center}.tl{flex-direction:column;align-items:flex-start}
 .tw{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:62%}#teams{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .team{display:flex;gap:6px;align-items:center;padding:3px 6px 3px 10px;border-radius:999px;border:3px solid transparent;background:var(--tc);color:#fff;font-size:.9rem;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.2);transition:transform .2s}.team.on{border-color:#fff;outline:3px solid var(--tc);transform:scale(1.06)}.team b{background:#fff;color:var(--tc);border-radius:999px;min-width:26px;text-align:center;padding:0 6px;font-size:1rem}
 #fin{padding:4px 10px;font-size:.8rem;border-color:var(--ac);color:var(--ac);font-weight:600}.meta{font-size:.8rem;color:var(--mut);font-weight:600}
 .tp{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:14px 18px;border:3px solid transparent;border-radius:20px;background:var(--tc);color:#fff;font-size:1.3rem;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.18)}.tp span{font-size:2rem}.tp b{margin-left:auto;background:#fff;color:var(--tc);border-radius:999px;padding:0 12px}.tp.sug{border-color:#fff;outline:3px solid var(--tc)}
 .who{text-align:center;margin-bottom:12px;font-size:1.05rem}.who b{padding:4px 14px;border-radius:999px;border:2px solid var(--ac)}
-.tcard{position:relative;cursor:pointer;aspect-ratio:3/4;min-height:0;width:min(100%,340px,calc((100dvh - 360px)*.75));min-width:220px;margin:0 auto;padding:28px 16px;background:var(--card);border-radius:24px;border:4px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--cg);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 8px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;animation:pop .35s ease-out;overflow:hidden}
+.tcard{position:relative;cursor:pointer;width:100%;height:clamp(170px,27dvh,230px);margin:0 auto;padding:30px 14px 14px;background:var(--card);border-radius:24px;border:4px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--cg);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 8px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;animation:pop .35s ease-out;overflow:hidden}
 @keyframes pop{from{transform:scale(.8) rotate(-3deg);opacity:0}}
 .tag{position:absolute;top:12px;left:16px;font-size:.85rem;font-weight:600;color:var(--mut)}
 .tt{font-size:1.9rem;font-weight:700;text-align:center;line-height:1.2}.tt small{display:block;font-size:1.05rem;font-weight:400;color:var(--mut);margin-top:8px}
@@ -87,6 +91,7 @@ ul{list-style:none;margin:8px 0;padding:0}li{display:flex;justify-content:space-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"></main>
 <div class="ov" id="ov" hidden><div class="md"><h2>Elegí un ícono</h2><div class="ics" id="ics"></div><div class="r"><button id="cx">Cancelar</button></div></div></div>
+<div class="ov" id="inf" hidden><div class="md"><h2 id="it"></h2><div id="ib"></div><div class="r"><button class="p" id="ix">Cerrar</button></div></div></div>
 <div class="ov" id="cf" hidden><div class="md"><h2 id="cfm"></h2><div class="r"><button id="cfn">Cancelar</button><button class="p" id="cfy">Sí</button></div></div></div>
 <script>
 const D={
@@ -101,7 +106,7 @@ const META={
  "Telenovelas":{icon:"💔",g:"linear-gradient(135deg,#e64980,#ff8787)"}
 };
 const meta=c=>META[c]||{icon:"🎲",g:"linear-gradient(135deg,#0ca678,#7048e8)"};
-const IC=["🦁","🐯","🐼","🦊","🐸","🐵","🦄","🐲","🐶","🐱","🐨","🐧","🦉","🦅","🦈","🐙","🦖","🐊","🐻","🐺","🐴","🐷","🐮","🐰","🦜","🚀","⚡","🔥","⭐","🌟","👑","🌈","🍕","🍔","🌮","🍩","🍎","🍌","🍓","🧉","🎸","🥁","🎤","🎬","⚽","🏀","🎾","🏆","🎯","🎲","👻","👽","🤖","💀","🥳","😎","🦸","🧙","🏴‍☠️","💎","❤️","💙","💚","💜","🧡","🌻","🍀","❄️","🌙","☀️"];
+const IC=["🦁","🐯","🐼","🦊","🐸","🐵","🦄","🐲","🐶","🐱","🐨","🐧","🦉","🦅","🦈","🐙","🦖","🐊","🐻","🐺","🐴","🐷","🐮","🐰","🦜","🚀","⚡","🔥","⭐","🌟","👑","🌈","🍕","🍔","🌮","🍩","🍎","🍌","🍓","🧉","🎸","🥁","🎤","🎬","⚽","🏀","🎾","🏆","🎯","🎲","👻","👽","🤖","💀","🥳","😎","🦸","🧙","🏴‍☠️","💎","❤️","💙","💚","💜","🧡","🌻","🍀","❄️","🌙","☀️","🐢","🦋","🐝","🐞","🦀","🐬","🐳","🦒","🦓","🐘","🦘","🦥","🦔","🐿️","🦩","🦚","🐓","🐥","🦆","🦇","🕷️","🦂","🐍","🦎","🐠","🦭","🐾","🌵","🌴","🍄","🌸","🌺","🌋","🌪️","☄️","🪐","🛸","🏎️","✈️","🚁","⛵","🚲","🛹","🎨","🎭","🎧","🎹","🎺","🎻","🪩","🎮","🕹️","🧩","♟️","🪁","🎳","🥊","🥋","🏹","🏄","⛷️","🧗","🍟","🌭","🥑","🍉","🍒","🍇","🍍","🥝","🍦","🧁","🍪","🍫","🍿","🧀","🥐","🍣","🍜","☕","🍺","🥂","🧊","💣","🔮","🪄","📺","🧸","🎩","👒","🕶️","💄","👟","🧿","🍭","🎈","🎉","🥇","💥","💫","✨","🫶","🤡","😈","🤠","🥸","🧛","🧟","🧜","🧚","🦹","🥷","🤩","😜"];
 const DEF_IC=["🦁","🐯","🐼","🦊","🐸","🦄","🐙","🚀"];
 const PAL=["#e64980","#7048e8","#1c7ed6","#0ca678","#f08c00","#e8590c","#e03131","#15aabf"];
 const CATS=Object.keys(D),L={},used={};CATS.forEach(c=>{L[c]=D[c].split("|");used[c]=[]});
@@ -112,11 +117,11 @@ const V="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'>",FL={
  VE:V+"<rect width='30' height='7' fill='#fcd116'/><rect y='7' width='30' height='6' fill='#00247d'/><rect y='13' width='30' height='7' fill='#cf142b'/><g fill='#fff'><circle cx='8' cy='10' r='.7'/><circle cx='11' cy='8.9' r='.7'/><circle cx='15' cy='8.5' r='.7'/><circle cx='19' cy='8.9' r='.7'/><circle cx='22' cy='10' r='.7'/></g></svg>"};
 const fl=s=>s.replace(/\p{RI}{2}/gu,m=>{const c=[...m].map(x=>String.fromCharCode(x.codePointAt(0)-127462+65)).join("");return FL[c]?`<img class="fl" alt="${c}" src="data:image/svg+xml,${encodeURIComponent(FL[c])}">`:m});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
-const fmt=s=>!s?"Sin tiempo":s>=120?"2 min":s+" s",stop=()=>{clearInterval(iv);iv=null};
+const fmt=s=>!s?"Sin tiempo":s+" seg",stop=()=>{clearInterval(iv);iv=null};
 function split(s){const m=s.match(/^(.*?)\s*\((.*)\)$/);return m?[m[1],m[2]]:[s,""]}
 
 /* ---------- estado ---------- */
-const defCfg=()=>({n:2,mode:"timed",secs:60,tsecs:30,max:10,cats:[...CATS],teams:[]});
+const defCfg=()=>({n:2,mode:"timed",secs:60,max:10,cats:[...CATS],teams:[]});const TP=[15,30,45,60,90,120],MP=[5,10,15,20];let tCust=false,mCust=false;
 let cfg=defCfg(),teams=[],turn=0,pt=0,inGame=false,saved=null,screen="home",lastScreen="",left=0,iv=null,rpts=0,cur=null,curCat=null,rev=false,hist=[],histOpen=false,pickIdx=-1,finalWhy=null;
 function fixTeams(){while(cfg.teams.length<cfg.n)cfg.teams.push({name:"Equipo "+(cfg.teams.length+1),icon:DEF_IC[cfg.teams.length%DEF_IC.length]});cfg.teams.length=cfg.n}
 fixTeams();
@@ -125,9 +130,9 @@ const act=()=>cfg.mode=="timed"&&screen!="pick"?pt:turn;
 
 /* ---------- guardado ---------- */
 const K="mimica_v2";
-function save(){try{localStorage.setItem(K,JSON.stringify({cfg,theme:document.documentElement.dataset.theme||null,game:inGame?{teams,turn,hist:hist.slice(0,300),used}:null}))}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify({cfg:Object.assign({},cfg,{tc:tCust,mc:mCust}),theme:document.documentElement.dataset.theme||null,game:inGame?{teams,turn,hist:hist.slice(0,300),used}:null}))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;
- if(o.cfg){const c=o.cfg;cfg.n=Math.min(8,Math.max(2,+c.n||2));if(c.mode=="alt"||c.mode=="timed")cfg.mode=c.mode;cfg.secs=+c.secs||60;cfg.tsecs=c.tsecs===0?0:(+c.tsecs||30);cfg.max=c.max===0?0:(+c.max||10);
+ if(o.cfg){const c=o.cfg;cfg.n=Math.min(8,Math.max(2,+c.n||2));if(c.mode=="alt"||c.mode=="timed")cfg.mode=c.mode;const sv=c.mode=="alt"&&c.tsecs!==undefined?c.tsecs:c.secs;cfg.secs=sv===0?0:(+sv||60);tCust=!!c.tc;mCust=!!c.mc;cfg.max=c.max===0?0:(+c.max||10);
   if(Array.isArray(c.cats)){const k=c.cats.filter(x=>D[x]);cfg.cats=k}
   if(Array.isArray(c.teams))cfg.teams=c.teams.map(t=>({name:String(t.name||"").slice(0,14),icon:t.icon||"🦁"}));fixTeams()}
  if(o.theme)document.documentElement.dataset.theme=o.theme;
@@ -147,13 +152,13 @@ function draw(){
  const cs=cfg.cats.filter(c=>D[c]),c=cs[Math.floor(Math.random()*cs.length)];
  let r=L[c].filter(x=>!used[c].includes(x));if(!r.length){used[c]=[];r=L[c]}
  cur=r[Math.floor(Math.random()*r.length)];curCat=c;used[c].push(cur);rev=false;screen="play";
- if(cfg.mode=="alt"){stop();left=cfg.tsecs}
+ if(cfg.mode=="alt"){stop();left=cfg.secs}
  render()}
 function startRound(i){pt=i;rpts=0;left=cfg.secs;stop();beep(30,.01);draw()}
 function upd(){const e=$("tm");if(e){e.textContent="⏱ "+left;e.classList.toggle("warn",left<=10)}}
 function roundTimer(){stop();iv=setInterval(()=>{left--;upd();if(left>0&&left<=3)beep(880,.12);
  if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}screen="end";render()}},1000)}
-function turnTimer(){stop();left=cfg.tsecs;upd();iv=setInterval(()=>{left--;upd();if(left>0&&left<=3)beep(880,.12);
+function turnTimer(){stop();left=cfg.secs;upd();iv=setInterval(()=>{left--;upd();if(left>0&&left<=3)beep(880,.12);
  if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}const k=document.querySelector(".tcard"),y=$("y"),q=$("ps");if(k)k.classList.add("up");if(y)y.disabled=true;if(q)q.disabled=true}},1000)}
 function mark(ok){if(!rev)return;const t=PT();
  if(ok===true){t.score++;rpts++}
@@ -173,33 +178,33 @@ const bar=(l,x,a)=>`<div class="bar"><button class="bk" data-a="${a||"leave"}" a
 function homeH(){return `<div class="home">${thb()}<div class="hero-emoji" aria-hidden="true">🎭</div><h1 class="hero">¡Dígalo<br>con mímica!</h1><p class="sub">Actuá, adiviná y reíte con tus amigos</p><button class="big" data-a="jugar">JUGAR</button>${saved?`<button class="cont" data-a="cont">Continuar partida</button>`:""}</div>`}
 
 function setupH(){
- const A=cfg.mode=="alt",opts=A?[15,30,45,60,0]:[30,60,90,120],ct=A?cfg.tsecs:cfg.secs;
+ const A=cfg.mode=="alt",tc=tCust||!TP.includes(cfg.secs)&&cfg.secs!==0,mc=mCust||!MP.includes(cfg.max)&&cfg.max!==0;
  return bar("Opciones",thb(),"home")+`
 <div class="sec"><h3>🎮 La partida</h3>
  <div class="row"><span>Cantidad de equipos</span><div class="stp"><button data-a="nm" ${cfg.n<=2?"disabled":""} aria-label="Menos equipos">−</button><b>${cfg.n}</b><button data-a="np" ${cfg.n>=8?"disabled":""} aria-label="Más equipos">＋</button></div></div>
- <div class="lbl">Método de juego</div>
+ <div class="lbl lh"><span>Método de juego</span><button class="q" data-a="help" aria-label="Explicación de los métodos">?</button></div>
  <div class="seg"><button class="${!A?"sel":""}" data-a="mode" data-v="timed"><span>⏱️</span>Por tiempo</button><button class="${A?"sel":""}" data-a="mode" data-v="alt"><span>🔁</span>Por turnos</button></div>
- <p class="note">${A?"Una tarjeta por equipo, 1 a 1.":"Un equipo juega tarjetas hasta que se acabe el tiempo y después pasa el otro."}</p>
- <div class="lbl">${A?"Tiempo para cada tarjeta":"Tiempo de cada turno"}</div>
- <div class="chips">${opts.map(s=>`<button class="${s==ct?"sel":""}" data-a="time" data-v="${s}">${fmt(s)}</button>`).join("")}</div>
+ <div class="lbl">Tiempo (segundos)</div>
+ <div class="chips">${TP.map(s=>`<button class="${!tc&&s==cfg.secs?"sel":""}" data-a="time" data-v="${s}">${s} seg</button>`).join("")}${A?`<button class="${!tc&&!cfg.secs?"sel":""}" data-a="time" data-v="0">Sin tiempo</button>`:""}<button class="${tc?"sel":""}" data-a="tcust">✏️ Personalizado</button></div>
+ ${tc?`<input class="ci" id="ct" type="number" inputmode="numeric" min="5" max="600" value="${cfg.secs||60}" placeholder="Segundos" aria-label="Segundos personalizados">`:""}
 </div>
 <div class="sec"><h3>👥 Los equipos</h3>${cfg.teams.map((t,i)=>`<div class="tr" style="--tc:${PAL[i%PAL.length]}"><button class="ib" data-a="icon" data-i="${i}" aria-label="Cambiar ícono del equipo ${i+1}">${t.icon}</button><input class="ni" data-i="${i}" value="${esc(t.name)}" maxlength="14" placeholder="Equipo ${i+1}" aria-label="Nombre del equipo ${i+1}"></div>`).join("")}<p class="note">Tocá el ícono para cambiarlo y escribí el nombre que quieras.</p></div>
-<div class="sec"><h3>🏆 Puntaje máximo</h3><div class="chips">${[5,10,15,20,0].map(s=>`<button class="${s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s||"Sin límite"}</button>`).join("")}</div><p class="note">${cfg.max?`El juego termina cuando un equipo llega a ${cfg.max} puntos.`:"El juego termina cuando ustedes quieran, con el botón Terminar."}</p></div>
+<div class="sec"><h3>🏆 Puntaje máximo</h3><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button><button class="${mc?"sel":""}" data-a="mcust">✏️ Personalizado</button></div>
+ ${mc?`<input class="ci" id="cm" type="number" inputmode="numeric" min="1" max="999" value="${cfg.max||10}" placeholder="Puntos" aria-label="Puntaje máximo personalizado">`:""}
+ <p class="note" id="mn">${cfg.max?`El juego termina cuando un equipo llega a ${cfg.max} puntos.`:"El juego termina cuando ustedes quieran, con el botón Terminar."}</p></div>
 <div class="sec"><h3>🗂️ Categorías</h3><div class="sqs">${CATS.map(c=>{const on=cfg.cats.includes(c),m=meta(c);return `<button class="sq ${on?"on":""}" style="--cg:${m.g}" data-a="cat" data-v="${esc(c)}" aria-pressed="${on}"><span class="e">${m.icon}</span>${esc(c)}<span class="ck">✔</span></button>`}).join("")}</div><p class="note">${cfg.cats.length?"Las tarjetas salen mezcladas de las categorías elegidas.":"Elegí al menos una categoría para empezar."}</p></div>
 <div class="sb"><button class="big start" data-a="start" ${cfg.cats.length?"":"disabled"}>¡EMPEZAR!</button></div>`}
 
-function head(){return `<header class="top"><div class="tl"><h1>¡Dígalo con mímica!</h1>${thb()}</div><div class="tw"><div id="teams">${teams.map((x,i)=>`<div class="team ${i==act()?"on":""}" style="--tc:${x.color}"><span>${x.icon} ${esc(x.name)}</span><b>${x.score}</b></div>`).join("")}</div>${cfg.max?`<div class="meta">🎯 Meta: ${cfg.max} puntos</div>`:""}${hist.length?`<button id="fin" data-a="fin">🏆 Terminar</button>`:""}</div></header>`}
+function head(){return `<header class="top"><div class="tl"><button class="hb" data-a="info">⚙️ Opciones</button><button class="hb" data-a="hist">📜 Historial</button></div><div class="tw"><div id="teams">${teams.map((x,i)=>`<div class="team ${i==act()?"on":""}" style="--tc:${x.color}"><span>${x.icon} ${esc(x.name)}</span><b>${x.score}</b></div>`).join("")}</div>${cfg.max?`<div class="meta">🎯 Meta: ${cfg.max} puntos</div>`:""}${hist.length?`<button id="fin" data-a="fin">🏆 Terminar</button>`:""}</div></header>`}
 
 function gameH(){
  if(screen=="pick")return bar("⏱️ Por tiempo · "+fmt(cfg.secs))+`<p class="lead">¿Qué equipo juega?</p>`+teams.map((x,i)=>`<button class="tp ${i==turn?"sug":""}" style="--tc:${x.color}" data-a="t" data-v="${i}"><span>${x.icon}</span>${esc(x.name)}<b>${x.score}</b></button>`).join("");
  if(screen=="end"){const t=teams[pt],n=teams[(pt+1)%teams.length];return bar("⏱️ Por tiempo")+`<div class="end"><div class="big-e">⏰</div><h2>¡Se acabó el tiempo!</h2><p>${t.icon} ${esc(t.name)} sumó <b>${rpts}</b> ${rpts==1?"punto":"puntos"}</p><button class="p" data-a="next">Sigue: ${n.icon} ${esc(n.name)}</button></div>`}
- const [a,b]=split(cur),t=PT(),m=meta(curCat),timerOn=cfg.mode=="timed"||cfg.tsecs;
+ const [a,b]=split(cur),t=PT(),m=meta(curCat),timerOn=cfg.secs;
  return bar(cfg.mode=="timed"?"⏱️ Por tiempo":"🔁 Por turnos",timerOn?`<div class="tm ${left<=10?"warn":""}" id="tm">⏱ ${left}</div>`:"")+`
 <div class="who">Le toca a <b style="background:${t.color};color:#fff;border-color:${t.color}">${t.icon} ${esc(t.name)}</b></div>
 <div class="tcard hid" style="--cg:${m.g}"><div class="tag">${m.icon} ${esc(curCat)}</div><div class="tt">${fl(esc(a))}${b?`<small>(${esc(b)})</small>`:""}</div><div class="hint">👆 Tocá para ver</div></div>
 <div class="res"><button class="no" id="n" data-a="n" aria-label="No acertó" disabled>✘</button><button class="ps" id="ps" data-a="ps" aria-label="Pasar" disabled>⏭</button><button class="ok" id="y" data-a="y" aria-label="Acertó" disabled>✔</button></div>`}
-
-function histH(){return `<details id="hd" ${histOpen?"open":""}><summary>Historial</summary><ul>${hist.map(x=>`<li><span>${x.ok===null?"⏭":x.ok?"✔":"✘"} ${fl(esc(x.t))}</span><span class="mut">${esc(x.team)}</span></li>`).join("")}</ul>${hist.length?"":`<p class="mut">Todavía no se jugó ningún título.</p>`}</details>`}
 
 function finalH(){
  const so=[...teams].sort((a,b)=>b.score-a.score),mx=so[0].score,w=so.filter(x=>x.score==mx);
@@ -208,7 +213,7 @@ function finalH(){
 
 function render(){
  let h="";
- if(screen=="home")h=homeH();else if(screen=="setup")h=setupH();else if(screen=="final")h=finalH();else h=head()+gameH()+histH();
+ if(screen=="home")h=homeH();else if(screen=="setup")h=setupH();else if(screen=="final")h=finalH();else h=head()+gameH();
  $("app").innerHTML=h;
  if(screen!=lastScreen){window.scrollTo(0,0);lastScreen=screen}
  wl(screen=="play");save()}
@@ -219,13 +224,19 @@ let cfFn=null;function ask(m,y,fn){$("cfm").textContent=m;$("cfy").textContent=y
 $("cfn").onclick=()=>{$("cf").hidden=true};$("cfy").onclick=()=>{$("cf").hidden=true;if(cfFn)cfFn()};
 function icons(){$("ics").innerHTML=IC.map(i=>`<button class="${cfg.teams[pickIdx]&&cfg.teams[pickIdx].icon==i?"sel":""}" data-i="${i}">${i}</button>`).join("")}
 $("ics").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.teams[pickIdx].icon=b.dataset.i;$("ov").hidden=true;render()};
+function info(t,h){$("it").textContent=t;$("ib").innerHTML=h;$("inf").hidden=false}
+$("ix").onclick=()=>{$("inf").hidden=true};
+function optsH(){const A=cfg.mode=="alt";return `<div class="ib2"><div><span>Método</span><b>${A?"🔁 Por turnos":"⏱️ Por tiempo"}</b></div><div><span>Tiempo</span><b>${cfg.secs?cfg.secs+" seg":"Sin tiempo"}</b></div><div><span>Puntaje máximo</span><b>${cfg.max?cfg.max+" puntos":"Sin límite"}</b></div><div><span>Categorías</span><b>${cfg.cats.map(c=>meta(c).icon+" "+esc(c)).join("<br>")}</b></div><div><span>Equipos</span><b>${teams.map(t=>t.icon+" "+esc(t.name)).join("<br>")}</b></div></div>`}
+function histM(){return hist.length?`<ul>${hist.map(x=>`<li><span>${x.ok===null?"⏭":x.ok?"✔":"✘"} ${fl(esc(x.t))}</span><span class="mut">${esc(x.team)}</span></li>`).join("")}</ul>`:`<p class="mut">Todavía no se jugó ningún título.</p>`}
 $("cx").onclick=()=>{$("ov").hidden=true};
-document.addEventListener("toggle",e=>{if(e.target.id==="hd")histOpen=e.target.open},true);
-$("app").addEventListener("input",e=>{const i=e.target.dataset.i;if(e.target.classList.contains("ni")&&i!==undefined){cfg.teams[+i].name=e.target.value;save()}});
+$("app").addEventListener("input",e=>{
+ if(e.target.id=="ct"){const v=Math.round(+e.target.value);if(v>=1)cfg.secs=Math.min(600,v);save();return}
+ if(e.target.id=="cm"){const v=Math.round(+e.target.value);if(v>=1){cfg.max=Math.min(999,v);const n=$("mn");if(n)n.textContent=`El juego termina cuando un equipo llega a ${cfg.max} puntos.`}save();return}
+const i=e.target.dataset.i;if(e.target.classList.contains("ni")&&i!==undefined){cfg.teams[+i].name=e.target.value;save()}});
 $("app").onclick=e=>{
  const k=e.target.closest(".tcard.hid");
  if(k){rev=true;k.classList.remove("hid");["y","n","ps"].forEach(i=>{const x=$(i);if(x)x.disabled=false});
-  if(cfg.mode=="alt"&&cfg.tsecs)turnTimer();else if(cfg.mode=="timed"&&!iv&&left>0)roundTimer();return}
+  if(cfg.mode=="alt"&&cfg.secs)turnTimer();else if(cfg.mode=="timed"&&!iv&&left>0)roundTimer();return}
  const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
  switch(a){
   case"theme":document.documentElement.dataset.theme=isDark()?"light":"dark";setTheme();save();break;
@@ -233,9 +244,14 @@ $("app").onclick=e=>{
   case"home":stop();screen="home";render();break;
   case"nm":if(cfg.n>2){cfg.n--;fixTeams();render()}break;
   case"np":if(cfg.n<8){cfg.n++;fixTeams();render()}break;
-  case"mode":cfg.mode=v;render();break;
-  case"time":if(cfg.mode=="alt")cfg.tsecs=+v;else cfg.secs=+v;render();break;
-  case"max":cfg.max=+v;render();break;
+  case"mode":cfg.mode=v;if(v=="timed"&&!cfg.secs)cfg.secs=60;render();break;
+  case"time":cfg.secs=+v;tCust=false;render();break;
+  case"tcust":tCust=true;if(!cfg.secs)cfg.secs=60;render();break;
+  case"mcust":mCust=true;if(!cfg.max)cfg.max=10;render();break;
+  case"help":info("¿Cómo se juega?","<p><b>⏱️ Por tiempo:</b> un equipo juega tarjetas una tras otra hasta que se acaba el tiempo, y después juega el otro. El reloj empieza a correr cuando se destapa la primera tarjeta.</p><p><b>🔁 Por turnos:</b> se juega una tarjeta por equipo, 1 a 1. Cada tarjeta tiene su propio tiempo, que empieza cuando se destapa.</p>");break;
+  case"info":info("Opciones elegidas",optsH());break;
+  case"hist":info("Historial",histM());break;
+  case"max":cfg.max=+v;mCust=false;render();break;
   case"cat":cfg.cats=cfg.cats.includes(v)?cfg.cats.filter(c=>c!==v):CATS.filter(c=>c===v||cfg.cats.includes(c));render();break;
   case"icon":pickIdx=+b.dataset.i;icons();$("ov").hidden=false;break;
   case"start":startGame();break;
