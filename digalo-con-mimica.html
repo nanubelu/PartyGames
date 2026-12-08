@@ -39,8 +39,8 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 /* ---------- barra y botón de tema ---------- */
 .thb{padding:4px 9px;font-size:1.3rem;border:0;background:transparent}
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bk{font-size:1.5rem;line-height:1;padding:6px 14px;border:0;background:transparent}.cn{font-size:1.25rem;font-weight:700;flex:1}
-.tm{font-size:1.5rem;font-weight:700;background:var(--card);border-radius:999px;padding:2px 14px;border:2px solid var(--ac)}
-.tm.warn{background:var(--no);color:#fff;border-color:var(--no);animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.1)}}
+.tm{font-size:1.7rem;font-weight:700;padding:0 4px}
+.tm.warn{color:var(--no);animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.1)}}
 .lead{text-align:center;font-weight:600;font-size:1.15rem;margin:4px 0 12px}
 /* ---------- opciones ---------- */
 .sec{background:var(--card);border-radius:20px;padding:14px 16px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
@@ -122,7 +122,7 @@ function split(s){const m=s.match(/^(.*?)\s*\((.*)\)$/);return m?[m[1],m[2]]:[s,
 
 /* ---------- estado ---------- */
 const defCfg=()=>({n:2,mode:"timed",secs:60,max:10,cats:[...CATS],teams:[]});const TP=[15,30,45,60,90,120],MP=[5,10,15,20];let tCust=false,mCust=false;
-let cfg=defCfg(),teams=[],turn=0,pt=0,inGame=false,saved=null,screen="home",lastScreen="",left=0,iv=null,rpts=0,cur=null,curCat=null,rev=false,hist=[],histOpen=false,pickIdx=-1,finalWhy=null;
+let done=new Set(),hit=false,tok=0,cfg=defCfg(),teams=[],turn=0,pt=0,inGame=false,saved=null,screen="home",lastScreen="",left=0,iv=null,rpts=0,cur=null,curCat=null,rev=false,hist=[],histOpen=false,pickIdx=-1,finalWhy=null;
 function fixTeams(){while(cfg.teams.length<cfg.n)cfg.teams.push({name:"Equipo "+(cfg.teams.length+1),icon:DEF_IC[cfg.teams.length%DEF_IC.length]});cfg.teams.length=cfg.n}
 fixTeams();
 const PT=()=>cfg.mode=="timed"?teams[pt]:teams[turn];
@@ -132,7 +132,7 @@ const act=()=>cfg.mode=="timed"&&screen!="pick"?pt:turn;
 const K="mimica_v2";
 function save(){try{localStorage.setItem(K,JSON.stringify({cfg:Object.assign({},cfg,{tc:tCust,mc:mCust}),theme:document.documentElement.dataset.theme||null,game:inGame?{teams,turn,hist:hist.slice(0,300),used}:null}))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;
- if(o.cfg){const c=o.cfg;cfg.n=Math.min(8,Math.max(2,+c.n||2));if(c.mode=="alt"||c.mode=="timed")cfg.mode=c.mode;const sv=c.mode=="alt"&&c.tsecs!==undefined?c.tsecs:c.secs;cfg.secs=sv===0?0:(+sv||60);tCust=!!c.tc;mCust=!!c.mc;cfg.max=c.max===0?0:(+c.max||10);
+ if(o.cfg){const c=o.cfg;cfg.n=Math.min(8,Math.max(2,+c.n||2));if(c.mode=="alt"||c.mode=="timed")cfg.mode=c.mode;const sv=c.mode=="alt"&&c.tsecs!==undefined?c.tsecs:c.secs;cfg.secs=sv===0?0:(+sv||60);tCust=!!c.tc;mCust=!!c.mc;cfg.max=c.max===0?0:(+c.max||10);if(!TP.includes(cfg.secs)&&cfg.secs!==0)cfg.secs=60;if(!MP.includes(cfg.max)&&cfg.max!==0)cfg.max=10;
   if(Array.isArray(c.cats)){const k=c.cats.filter(x=>D[x]);cfg.cats=k}
   if(Array.isArray(c.teams))cfg.teams=c.teams.map(t=>({name:String(t.name||"").slice(0,14),icon:t.icon||"🦁"}));fixTeams()}
  if(o.theme)document.documentElement.dataset.theme=o.theme;
@@ -146,9 +146,11 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="
 /* ---------- lógica de juego ---------- */
 function startGame(){stop();
  teams=cfg.teams.map((t,i)=>({name:(t.name||"").trim()||"Equipo "+(i+1),icon:t.icon,color:PAL[i%PAL.length],score:0}));
- hist=[];CATS.forEach(c=>used[c]=[]);turn=0;pt=0;inGame=true;saved=null;finalWhy=null;
+ done.clear();hit=false;hist=[];CATS.forEach(c=>used[c]=[]);turn=0;pt=0;inGame=true;saved=null;finalWhy=null;
  if(cfg.mode=="timed"){screen="pick";render()}else draw()}
-function draw(){
+function maxHit(){if(!cfg.max)return false;const so=[...teams].sort((a,b)=>b.score-a.score);return so[0].score>=cfg.max&&so[0].score>so[1].score}
+function roundDone(i){done.add(i);if(done.size>=teams.length){done.clear();return maxHit()}return false}
+function draw(){tok++;
  const cs=cfg.cats.filter(c=>D[c]),c=cs[Math.floor(Math.random()*cs.length)];
  let r=L[c].filter(x=>!used[c].includes(x));if(!r.length){used[c]=[];r=L[c]}
  cur=r[Math.floor(Math.random()*r.length)];curCat=c;used[c].push(cur);rev=false;screen="play";
@@ -156,18 +158,17 @@ function draw(){
  render()}
 function startRound(i){pt=i;rpts=0;left=cfg.secs;stop();beep(30,.01);draw()}
 function upd(){const e=$("tm");if(e){e.textContent="⏱ "+left;e.classList.toggle("warn",left<=10)}}
-function roundTimer(){stop();iv=setInterval(()=>{left--;upd();if(left>0&&left<=3)beep(880,.12);
- if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}screen="end";render()}},1000)}
-function turnTimer(){stop();left=cfg.secs;upd();iv=setInterval(()=>{left--;upd();if(left>0&&left<=3)beep(880,.12);
- if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}const k=document.querySelector(".tcard"),y=$("y"),q=$("ps");if(k)k.classList.add("up");if(y)y.disabled=true;if(q)q.disabled=true}},1000)}
+function roundTimer(){stop();iv=setInterval(()=>{left--;upd();if(left>0&&left<=5)beep(880,.12);
+ if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}hit=roundDone(pt);screen="end";render()}},1000)}
+function turnTimer(){stop();left=cfg.secs;upd();iv=setInterval(()=>{left--;upd();if(left>0&&left<=5)beep(880,.12);
+ if(left<=0){stop();beep(440,.7);try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(x){}const k=document.querySelector(".tcard"),y=$("y"),q=$("ps");if(k)k.classList.add("up");if(y)y.disabled=true;if(q)q.disabled=true;const my=tok;setTimeout(()=>{if(tok!==my||screen!="play"||!inGame)return;const t=PT();hist.unshift({t:cur,ok:false,team:t.icon+" "+t.name});const i=turn;turn=(turn+1)%teams.length;if(roundDone(i)){finish(null);return}draw()},2200)}},1000)}
 function mark(ok){if(!rev)return;const t=PT();
  if(ok===true){t.score++;rpts++}
  hist.unshift({t:cur,ok,team:t.icon+" "+t.name});
- if(ok===true&&cfg.max&&t.score>=cfg.max){finish(t);return}
- if(cfg.mode=="alt"&&ok!==null)turn=(turn+1)%teams.length;
+ if(cfg.mode=="alt"&&ok!==null){const i=turn;turn=(turn+1)%teams.length;if(roundDone(i)){finish(null);return}}
  draw()}
-function finish(w){stop();inGame=false;saved=null;finalWhy=w||null;screen="final";render()}
-function leave(){const go=()=>{stop();inGame=false;saved=null;screen="setup";render()};
+function finish(w){stop();tok++;inGame=false;saved=null;finalWhy=w||null;screen="final";render()}
+function leave(){const go=()=>{stop();tok++;inGame=false;saved=null;screen="setup";render()};
  if(teams.some(t=>t.score)||hist.length)ask("¿Salir de la partida? Se pierden los puntos.","Salir",go);else go()}
 
 /* ---------- pantallas ---------- */
@@ -178,17 +179,17 @@ const bar=(l,x,a)=>`<div class="bar"><button class="bk" data-a="${a||"leave"}" a
 function homeH(){return `<div class="home">${thb()}<div class="hero-emoji" aria-hidden="true">🎭</div><h1 class="hero">¡Dígalo<br>con mímica!</h1><p class="sub">Actuá, adiviná y reíte con tus amigos</p><button class="big" data-a="jugar">JUGAR</button></div>`}
 
 function setupH(){
- const A=cfg.mode=="alt",tc=!TP.includes(cfg.secs)&&cfg.secs!==0,mc=!MP.includes(cfg.max)&&cfg.max!==0;
+ const A=cfg.mode=="alt",tc=false,mc=false;
  return bar("Opciones",thb(),"home")+`
 <div class="sec"><h3>🎮 General</h3>
  <div class="row"><span>Cantidad de equipos</span><div class="stp"><button data-a="nm" ${cfg.n<=2?"disabled":""} aria-label="Menos equipos">−</button><b>${cfg.n}</b><button data-a="np" ${cfg.n>=8?"disabled":""} aria-label="Más equipos">＋</button></div></div>
  <div class="lbl lh"><span>Modo de juego</span><button class="q" data-a="help" aria-label="Explicación de los métodos">?</button></div>
  <div class="seg"><button class="${!A?"sel":""}" data-a="mode" data-v="timed"><span>⏱️</span>Por tiempo</button><button class="${A?"sel":""}" data-a="mode" data-v="alt"><span>🔁</span>Por turnos</button></div>
  <div class="lbl">Tiempo</div>
- <div class="chips">${TP.map(s=>`<button class="${!tc&&s==cfg.secs?"sel":""}" data-a="time" data-v="${s}">${s}</button>`).join("")}${A?`<button class="${!tc&&!cfg.secs?"sel":""}" data-a="time" data-v="0">Sin tiempo</button>`:""}<input class="ci ${tc?"on":""}" id="ct" type="number" inputmode="numeric" min="1" max="600" value="${tc?cfg.secs:""}" placeholder="Otro" aria-label="Segundos personalizados"></div>
+ <div class="chips">${TP.map(s=>`<button class="${!tc&&s==cfg.secs?"sel":""}" data-a="time" data-v="${s}">${s} seg</button>`).join("")}${A?`<button class="${!tc&&!cfg.secs?"sel":""}" data-a="time" data-v="0">Sin tiempo</button>`:""}</div>
 </div>
 <div class="sec"><h3>👥 Equipos</h3>${cfg.teams.map((t,i)=>`<div class="tr" style="--tc:${PAL[i%PAL.length]}"><button class="ib" data-a="icon" data-i="${i}" aria-label="Cambiar ícono del equipo ${i+1}">${t.icon}</button><input class="ni" data-i="${i}" value="${esc(t.name)}" maxlength="14" placeholder="Equipo ${i+1}" aria-label="Nombre del equipo ${i+1}"></div>`).join("")}<p class="note">Tocá el ícono para cambiarlo y escribí el nombre que quieras.</p></div>
-<div class="sec"><h3>🏆 Puntaje máximo</h3><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button><input class="ci ${mc?"on":""}" id="cm" type="number" inputmode="numeric" min="1" max="999" value="${mc?cfg.max:""}" placeholder="Otro" aria-label="Puntaje máximo personalizado"></div>
+<div class="sec"><h3>🏆 Puntaje máximo</h3><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button></div>
  <p class="note" id="mn">${cfg.max?`El juego termina cuando un equipo llega a ${cfg.max} puntos.`:"El juego termina cuando ustedes quieran, con el botón Terminar."}</p></div>
 <div class="sec"><h3>🗂️ Categorías</h3><div class="sqs">${CATS.map(c=>{const on=cfg.cats.includes(c),m=meta(c);return `<button class="sq ${on?"on":""}" style="--cg:${m.g}" data-a="cat" data-v="${esc(c)}" aria-pressed="${on}"><span class="e">${m.icon}</span>${esc(c)}<span class="ck">✔</span></button>`}).join("")}</div><p class="note">${cfg.cats.length?"Las tarjetas salen mezcladas de las categorías elegidas.":"Elegí al menos una categoría para empezar."}</p></div>
 <div class="sb"><button class="big start" data-a="start" ${cfg.cats.length?"":"disabled"}>¡EMPEZAR!</button></div>`}
@@ -198,7 +199,7 @@ function head(){return `<header class="top"><div class="tl"><button class="hb" d
 const bot=(f)=>`<div class="bot"><button data-a="leave">VOLVER</button>${f?`<button class="fz" data-a="fin">FINALIZAR</button>`:""}</div>`;
 function gameH(){
  if(screen=="pick")return `<p class="lead">¿Qué equipo juega?</p>`+teams.map((x,i)=>`<button class="tp ${i==turn?"sug":""}" style="--tc:${x.color}" data-a="t" data-v="${i}"><span>${x.icon}</span>${esc(x.name)}<b>${x.score}</b></button>`).join("")+bot(hist.length>0);
- if(screen=="end"){const t=teams[pt],n=teams[(pt+1)%teams.length];return `<div class="end"><div class="big-e">⏰</div><h2>¡Se acabó el tiempo!</h2><p>${t.icon} ${esc(t.name)} sumó <b>${rpts}</b> ${rpts==1?"punto":"puntos"}</p><button class="p" data-a="next">Sigue: ${n.icon} ${esc(n.name)}</button></div>`+bot(true)}
+ if(screen=="end"){const t=teams[pt],n=teams[(pt+1)%teams.length];return `<div class="end"><div class="big-e">⏰</div><h2>¡Se acabó el tiempo!</h2><p>${t.icon} ${esc(t.name)} sumó <b>${rpts}</b> ${rpts==1?"punto":"puntos"}</p>${hit?`<button class="p" data-a="res">🏆 Ver resultados</button>`:`<button class="p" data-a="next">Sigue: ${n.icon} ${esc(n.name)}</button>`}</div>`+bot(true)}
  const [a,b]=split(cur),t=PT(),m=meta(curCat),timerOn=cfg.secs;
  return (timerOn?`<div class="tmr"><div class="tm ${left<=10?"warn":""}" id="tm">⏱ ${left}</div></div>`:"")+`
 <div class="who">Le toca a <b style="background:${t.color};color:#fff;border-color:${t.color}">${t.icon} ${esc(t.name)}</b></div>
@@ -259,6 +260,7 @@ $("app").onclick=e=>{
   case"leave":leave();break;
   case"fin":ask("¿Terminar la partida y ver el ganador?","Terminar",()=>finish(null));break;
   case"t":startRound(+v);break;
+  case"res":finish(null);break;
   case"next":turn=(pt+1)%teams.length;screen="pick";render();break;
   case"y":mark(true);break;case"n":mark(false);break;case"ps":mark(null);break;
   case"again":startGame();break;
