@@ -37,8 +37,8 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 .big.start{width:100%;padding:16px;font-size:1.5rem;letter-spacing:.06em;animation:none;background:linear-gradient(135deg,#e64980,#7048e8)}
 .cont{padding:12px 26px;font-size:1.1rem;font-weight:600;border-radius:999px;border:3px solid var(--ac);color:var(--ac)}
 /* ---------- barra y botón de tema ---------- */
-.thb{padding:4px 9px;font-size:1.1rem;border-radius:12px}
-.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bk{font-size:1.4rem;line-height:1;padding:6px 14px}.cn{font-size:1.25rem;font-weight:700;flex:1}
+.thb{padding:4px 9px;font-size:1.3rem;border:0;background:transparent}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bk{font-size:1.5rem;line-height:1;padding:6px 14px;border:0;background:transparent}.cn{font-size:1.25rem;font-weight:700;flex:1}
 .tm{font-size:1.5rem;font-weight:700;background:var(--card);border-radius:999px;padding:2px 14px;border:2px solid var(--ac)}
 .tm.warn{background:var(--no);color:#fff;border-color:var(--no);animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.1)}}
 .lead{text-align:center;font-weight:600;font-size:1.15rem;margin:4px 0 12px}
@@ -46,7 +46,7 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 .sec{background:var(--card);border-radius:20px;padding:14px 16px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .sec h3{margin:0 0 10px;font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px;font-weight:600}
-.stp{display:flex;align-items:center;gap:12px}.stp b{font-size:1.5rem;min-width:1.4em;text-align:center}.stp button{width:44px;height:44px;border-radius:50%;padding:0;font-size:1.4rem;line-height:1;font-weight:700}.stp button:disabled{opacity:.35}
+.stp{display:flex;align-items:center;gap:12px}.stp b{font-size:1.1rem;font-weight:600;min-width:1.4em;text-align:center}.stp button{width:40px;height:40px;border-radius:50%;padding:0;font-size:1.3rem;line-height:1;font-weight:700}.stp button:disabled{opacity:.35}
 .lbl{font-weight:600;margin:10px 0 6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.seg button{padding:12px 6px;border-radius:16px;border:3px solid var(--bd);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}.seg button span{font-size:1.8rem}.seg .sel{background:var(--ac);border-color:var(--ac);color:#fff}
 .note{margin:8px 0 2px;font-size:.88rem;color:var(--mut)}
@@ -58,12 +58,12 @@ button.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 .sq .e{font-size:2.5rem;line-height:1}.sq .ck{position:absolute;top:6px;right:8px;display:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#2b8a3e;font-size:.8rem;line-height:22px}
 .sq.on{filter:none}.sq.on .ck{display:block}.sq:active{transform:translateY(3px)}
 .lh{display:flex;align-items:center;justify-content:space-between}.q{width:34px;height:34px;border-radius:50%;padding:0;font-weight:700;font-size:1.1rem;border-color:var(--ac);color:var(--ac)}
-.ci{flex:0 0 auto;width:86px;padding:8px 10px;font-size:1.05rem;font-weight:600;text-align:center;border-radius:14px;border:3px solid var(--ac)}.chips button.pen{flex:0 0 auto;min-width:0;padding:10px 16px}.bot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.bot button{padding:12px 22px;font-weight:700;letter-spacing:.06em;border-color:var(--ac);color:var(--ac);border-radius:999px}.bot .fz{background:var(--ac);color:#fff}.tmr{display:flex;justify-content:flex-end;margin:4px 0 0}
-.hb{padding:6px 12px;font-size:.9rem;font-weight:600;border-color:var(--ac);color:var(--ac)}
+.ci.on{border-color:var(--ac);background:var(--bd)}.ci{flex:0 0 auto;width:80px;padding:8px 10px;font-size:1.05rem;font-weight:600;text-align:center;border-radius:14px;border:3px solid var(--ac)}.chips button.pen{flex:0 0 auto;min-width:0;padding:10px 16px}.bot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.bot button{padding:12px 22px;font-weight:700;letter-spacing:.06em;border-color:var(--ac);color:var(--ac);border-radius:999px}.bot .fz{background:var(--ac);color:#fff}.tmr{display:flex;justify-content:flex-end;margin:4px 0 0}
+.hb{padding:3px 10px;font-size:.78rem;width:100%;text-align:left;font-weight:600;border-color:var(--ac);color:var(--ac)}
 .ib2{display:grid;gap:6px;font-size:1rem}.ib2 div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd);padding:5px 0}.ib2 span:first-child{color:var(--mut)}.ib2 b{text-align:right}
 .sb{position:sticky;bottom:10px;z-index:3;padding-top:4px}
 /* ---------- juego ---------- */
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.tl{display:flex;gap:8px;align-items:center}.tl{flex-direction:column;align-items:flex-start}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.tl{display:flex;gap:8px;align-items:center}.tl{flex-direction:column;align-items:stretch;gap:5px}
 .tw{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:62%}#teams{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .team{display:flex;gap:6px;align-items:center;padding:3px 6px 3px 10px;border-radius:999px;border:3px solid transparent;background:var(--tc);color:#fff;font-size:.9rem;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.2);transition:transform .2s}.team.on{border-color:#fff;outline:3px solid var(--tc);transform:scale(1.06)}.team b{background:#fff;color:var(--tc);border-radius:999px;min-width:26px;text-align:center;padding:0 6px;font-size:1rem}
 #fin{padding:4px 10px;font-size:.8rem;border-color:var(--ac);color:var(--ac);font-weight:600}.meta{font-size:.8rem;color:var(--mut);font-weight:600}
@@ -175,20 +175,20 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="d
 const thb=()=>`<button class="thb" data-a="theme" aria-label="Cambiar entre modo claro y oscuro">${isDark()?"☀️":"🌙"}</button>`;
 const bar=(l,x,a)=>`<div class="bar"><button class="bk" data-a="${a||"leave"}" aria-label="Volver">←</button><div class="cn">${l}</div>${x||""}</div>`;
 
-function homeH(){return `<div class="home">${thb()}<div class="hero-emoji" aria-hidden="true">🎭</div><h1 class="hero">¡Dígalo<br>con mímica!</h1><p class="sub">Actuá, adiviná y reíte con tus amigos</p><button class="big" data-a="jugar">JUGAR</button>${saved?`<button class="cont" data-a="cont">Continuar partida</button>`:""}</div>`}
+function homeH(){return `<div class="home">${thb()}<div class="hero-emoji" aria-hidden="true">🎭</div><h1 class="hero">¡Dígalo<br>con mímica!</h1><p class="sub">Actuá, adiviná y reíte con tus amigos</p><button class="big" data-a="jugar">JUGAR</button></div>`}
 
 function setupH(){
- const A=cfg.mode=="alt",tc=tCust||!TP.includes(cfg.secs)&&cfg.secs!==0,mc=mCust||!MP.includes(cfg.max)&&cfg.max!==0;
+ const A=cfg.mode=="alt",tc=!TP.includes(cfg.secs)&&cfg.secs!==0,mc=!MP.includes(cfg.max)&&cfg.max!==0;
  return bar("Opciones",thb(),"home")+`
 <div class="sec"><h3>🎮 General</h3>
  <div class="row"><span>Cantidad de equipos</span><div class="stp"><button data-a="nm" ${cfg.n<=2?"disabled":""} aria-label="Menos equipos">−</button><b>${cfg.n}</b><button data-a="np" ${cfg.n>=8?"disabled":""} aria-label="Más equipos">＋</button></div></div>
- <div class="lbl lh"><span>Método de juego</span><button class="q" data-a="help" aria-label="Explicación de los métodos">?</button></div>
+ <div class="lbl lh"><span>Modo de juego</span><button class="q" data-a="help" aria-label="Explicación de los métodos">?</button></div>
  <div class="seg"><button class="${!A?"sel":""}" data-a="mode" data-v="timed"><span>⏱️</span>Por tiempo</button><button class="${A?"sel":""}" data-a="mode" data-v="alt"><span>🔁</span>Por turnos</button></div>
- <div class="lbl">Tiempo (segundos)</div>
- <div class="chips">${TP.map(s=>`<button class="${!tc&&s==cfg.secs?"sel":""}" data-a="time" data-v="${s}">${s} seg</button>`).join("")}${A?`<button class="${!tc&&!cfg.secs?"sel":""}" data-a="time" data-v="0">Sin tiempo</button>`:""}<button class="pen ${tc?"sel":""}" data-a="tcust" aria-label="Tiempo personalizado">✏️</button>${tc?`<input class="ci" id="ct" type="number" inputmode="numeric" min="1" max="600" value="${cfg.secs||60}" aria-label="Segundos personalizados">`:""}</div>
+ <div class="lbl">Tiempo</div>
+ <div class="chips">${TP.map(s=>`<button class="${!tc&&s==cfg.secs?"sel":""}" data-a="time" data-v="${s}">${s}</button>`).join("")}${A?`<button class="${!tc&&!cfg.secs?"sel":""}" data-a="time" data-v="0">Sin tiempo</button>`:""}<input class="ci ${tc?"on":""}" id="ct" type="number" inputmode="numeric" min="1" max="600" value="${tc?cfg.secs:""}" placeholder="Otro" aria-label="Segundos personalizados"></div>
 </div>
 <div class="sec"><h3>👥 Equipos</h3>${cfg.teams.map((t,i)=>`<div class="tr" style="--tc:${PAL[i%PAL.length]}"><button class="ib" data-a="icon" data-i="${i}" aria-label="Cambiar ícono del equipo ${i+1}">${t.icon}</button><input class="ni" data-i="${i}" value="${esc(t.name)}" maxlength="14" placeholder="Equipo ${i+1}" aria-label="Nombre del equipo ${i+1}"></div>`).join("")}<p class="note">Tocá el ícono para cambiarlo y escribí el nombre que quieras.</p></div>
-<div class="sec"><h3>🏆 Puntaje máximo</h3><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button><button class="pen ${mc?"sel":""}" data-a="mcust" aria-label="Puntaje personalizado">✏️</button>${mc?`<input class="ci" id="cm" type="number" inputmode="numeric" min="1" max="999" value="${cfg.max||10}" aria-label="Puntaje máximo personalizado">`:""}</div>
+<div class="sec"><h3>🏆 Puntaje máximo</h3><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button><input class="ci ${mc?"on":""}" id="cm" type="number" inputmode="numeric" min="1" max="999" value="${mc?cfg.max:""}" placeholder="Otro" aria-label="Puntaje máximo personalizado"></div>
  <p class="note" id="mn">${cfg.max?`El juego termina cuando un equipo llega a ${cfg.max} puntos.`:"El juego termina cuando ustedes quieran, con el botón Terminar."}</p></div>
 <div class="sec"><h3>🗂️ Categorías</h3><div class="sqs">${CATS.map(c=>{const on=cfg.cats.includes(c),m=meta(c);return `<button class="sq ${on?"on":""}" style="--cg:${m.g}" data-a="cat" data-v="${esc(c)}" aria-pressed="${on}"><span class="e">${m.icon}</span>${esc(c)}<span class="ck">✔</span></button>`}).join("")}</div><p class="note">${cfg.cats.length?"Las tarjetas salen mezcladas de las categorías elegidas.":"Elegí al menos una categoría para empezar."}</p></div>
 <div class="sb"><button class="big start" data-a="start" ${cfg.cats.length?"":"disabled"}>¡EMPEZAR!</button></div>`}
@@ -225,12 +225,13 @@ function icons(){$("ics").innerHTML=IC.map(i=>`<button class="${cfg.teams[pickId
 $("ics").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.teams[pickIdx].icon=b.dataset.i;$("ov").hidden=true;render()};
 function info(t,h){$("it").textContent=t;$("ib").innerHTML=h;$("inf").hidden=false}
 $("ix").onclick=()=>{$("inf").hidden=true};
-function optsH(){const A=cfg.mode=="alt";return `<div class="ib2"><div><span>Método</span><b>${A?"🔁 Por turnos":"⏱️ Por tiempo"}</b></div><div><span>Tiempo</span><b>${cfg.secs?cfg.secs+" seg":"Sin tiempo"}</b></div><div><span>Puntaje máximo</span><b>${cfg.max?cfg.max+" puntos":"Sin límite"}</b></div><div><span>Categorías</span><b>${cfg.cats.map(c=>meta(c).icon+" "+esc(c)).join("<br>")}</b></div><div><span>Equipos</span><b>${teams.map(t=>t.icon+" "+esc(t.name)).join("<br>")}</b></div></div>`}
+function optsH(){const A=cfg.mode=="alt";return `<div class="ib2"><div><span>Modo</span><b>${A?"🔁 Por turnos":"⏱️ Por tiempo"}</b></div><div><span>Tiempo</span><b>${cfg.secs?cfg.secs+" seg":"Sin tiempo"}</b></div><div><span>Puntaje máximo</span><b>${cfg.max?cfg.max+" puntos":"Sin límite"}</b></div><div><span>Categorías</span><b>${cfg.cats.map(c=>meta(c).icon+" "+esc(c)).join("<br>")}</b></div></div>`}
 function histM(){return hist.length?`<ul>${hist.map(x=>`<li><span>${x.ok===null?"⏭":x.ok?"✔":"✘"} ${fl(esc(x.t))}</span><span class="mut">${esc(x.team)}</span></li>`).join("")}</ul>`:`<p class="mut">Todavía no se jugó ningún título.</p>`}
 $("cx").onclick=()=>{$("ov").hidden=true};
+function hl(i,val,P){const c=i.parentNode;c.querySelectorAll("button").forEach(b=>b.classList.toggle("sel",+b.dataset.v==val&&(P.includes(val)||val===0)));i.classList.toggle("on",!P.includes(val))}
 $("app").addEventListener("input",e=>{
- if(e.target.id=="ct"){const v=Math.round(+e.target.value);if(v>=1)cfg.secs=Math.min(600,v);save();return}
- if(e.target.id=="cm"){const v=Math.round(+e.target.value);if(v>=1){cfg.max=Math.min(999,v);const n=$("mn");if(n)n.textContent=`El juego termina cuando un equipo llega a ${cfg.max} puntos.`}save();return}
+ if(e.target.id=="ct"){const v=Math.round(+e.target.value);if(v>=1)cfg.secs=Math.min(600,v);hl(e.target,cfg.secs,TP);save();return}
+ if(e.target.id=="cm"){const v=Math.round(+e.target.value);if(v>=1){cfg.max=Math.min(999,v);hl(e.target,cfg.max,MP);const n=$("mn");if(n)n.textContent=`El juego termina cuando un equipo llega a ${cfg.max} puntos.`}save();return}
 const i=e.target.dataset.i;if(e.target.classList.contains("ni")&&i!==undefined){cfg.teams[+i].name=e.target.value;save()}});
 $("app").onclick=e=>{
  const k=e.target.closest(".tcard.hid");
