@@ -191,7 +191,7 @@ function setupH(){
 </div>
 <div class="sec"><h3>👥 Equipos</h3>${cfg.teams.map((t,i)=>`<div class="tr" style="--tc:${t.color}"><button class="ib" data-a="icon" data-i="${i}" aria-label="Cambiar ícono del equipo ${i+1}">${t.icon}</button><button class="cb" data-a="color" data-i="${i}" style="background:${t.color}" aria-label="Color del equipo ${i+1}"></button><input class="ni" data-i="${i}" value="${esc(t.name)}" maxlength="14" placeholder="Equipo ${i+1}" aria-label="Nombre del equipo ${i+1}"></div>`).join("")}<p class="note">Tocá el ícono para cambiarlo y escribí el nombre que quieras.</p></div>
 <div class="sec"><div class="lh"><h3>🏆 Puntaje máximo</h3><button class="q" data-a="helpm" aria-label="Cómo funciona el puntaje máximo">?</button></div><div class="chips">${MP.map(s=>`<button class="${!mc&&s==cfg.max?"sel":""}" data-a="max" data-v="${s}">${s}</button>`).join("")}<button class="${!mc&&!cfg.max?"sel":""}" data-a="max" data-v="0">Sin límite</button></div>
- <p class="note" id="mn">${cfg.max?`El juego termina cuando un equipo llega a ${cfg.max} puntos.`:"El juego termina cuando ustedes quieran, con el botón Terminar."}</p></div>
+ <p class="note" id="mn">${cfg.max?`Al terminar cada ronda se cuenta: gana el que más puntos tenga si alguien llegó a ${cfg.max}.`:"El juego termina cuando ustedes quieran, con el botón Terminar."}</p></div>
 <div class="sec"><h3>🗂️ Categorías</h3><div class="sqs">${CATS.map(c=>{const on=cfg.cats.includes(c),m=meta(c);return `<button class="sq ${on?"on":""}" style="--cg:${m.g}" data-a="cat" data-v="${esc(c)}" aria-pressed="${on}"><span class="e">${m.icon}</span>${esc(c)}<span class="ck">✔</span></button>`}).join("")}</div><p class="note">${cfg.cats.length?"Las tarjetas salen mezcladas de las categorías elegidas.":"Elegí al menos una categoría para empezar."}</p></div>
 <div class="sb"><button class="big start" data-a="start" ${cfg.cats.length?"":"disabled"}>¡EMPEZAR!</button></div>`}
 
@@ -235,7 +235,7 @@ $("cx").onclick=()=>{$("ov").hidden=true};
 function hl(i,val,P){const c=i.parentNode;c.querySelectorAll("button").forEach(b=>b.classList.toggle("sel",+b.dataset.v==val&&(P.includes(val)||val===0)));i.classList.toggle("on",!P.includes(val))}
 $("app").addEventListener("input",e=>{
  if(e.target.id=="ct"){const v=Math.round(+e.target.value);if(v>=1)cfg.secs=Math.min(600,v);hl(e.target,cfg.secs,TP);save();return}
- if(e.target.id=="cm"){const v=Math.round(+e.target.value);if(v>=1){cfg.max=Math.min(999,v);hl(e.target,cfg.max,MP);const n=$("mn");if(n)n.textContent=`El juego termina cuando un equipo llega a ${cfg.max} puntos.`}save();return}
+ if(e.target.id=="cm"){const v=Math.round(+e.target.value);if(v>=1){cfg.max=Math.min(999,v);hl(e.target,cfg.max,MP);const n=$("mn");if(n)n.textContent=`Al terminar cada ronda se cuenta: gana el que más puntos tenga si alguien llegó a ${cfg.max}.`}save();return}
 const i=e.target.dataset.i;if(e.target.classList.contains("ni")&&i!==undefined){cfg.teams[+i].name=e.target.value;save()}});
 $("app").onclick=e=>{
  const k=e.target.closest(".tcard.hid");
