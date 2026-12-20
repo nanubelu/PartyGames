@@ -357,7 +357,8 @@
   .modal-cancel:hover { background: rgba(255,255,255,0.14); color: white; }
 
   /* ADD PLAYER MODAL */
-  #add-player-modal .modal { max-width: 340px; position: relative; }
+  .modal { position: relative; }
+  #add-player-modal .modal { max-width: 340px; }
   .modal-x {
     position: absolute; top: 10px; right: 10px;
     width: 32px; height: 32px; padding: 0;
@@ -498,7 +499,7 @@
     <h2>⚠️ RESETEAR</h2>
     <div class="subtitle">¿Seguro que querés reiniciar todos los puntajes?</div>
     <button class="modal-confirm" style="background:var(--red);color:white;margin-bottom:10px" onclick="doReset()">SÍ, RESETEAR TODO</button>
-    <button class="modal-cancel" onclick="closeResetModal()">Cancelar</button>
+    <button class="modal-x" onclick="closeResetModal()" aria-label="Cerrar">✕</button>
   </div>
 </div>
 
@@ -508,7 +509,7 @@
     <h2>¿QUIÉN GANÓ? 🏆</h2>
     <div class="subtitle" id="assign-subtitle">Seleccioná al ganador de esta ronda</div>
     <div class="assign-players-list" id="assign-players-list"></div>
-    <button class="modal-cancel" onclick="closeAssignModal()">Cancelar</button>
+    <button class="modal-x" onclick="closeAssignModal()" aria-label="Cerrar">✕</button>
   </div>
 </div>
 
