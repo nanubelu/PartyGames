@@ -47,7 +47,12 @@
     line-height: 1;
     animation: logoIn 0.6s cubic-bezier(.175,.885,.32,1.275) both;
   }
-  .logo span { color: var(--red); }
+  .logo span {
+    color: var(--red);
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 #000, 8px 8px 0 rgba(0,0,0,0.3);
+  }
   @keyframes logoIn {
     from { transform: scale(0.4) rotate(-8deg); opacity: 0; }
     to { transform: scale(1) rotate(0deg); opacity: 1; }
@@ -408,6 +413,7 @@
     transition: all 0.2s;
     margin-bottom: 10px;
   }
+  .modal-confirm.sm { display: block; width: auto; margin: 0 auto 10px; padding: 8px 26px; font-size: 16px; letter-spacing: 1.5px; border-radius: 12px; }
   .modal-confirm:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
 
   /* TOAST */
@@ -503,7 +509,7 @@
     <input class="modal-input" id="player-name-input" type="text" placeholder="Tu nombre..." maxlength="16" autocomplete="off">
     <div class="modal-input-label">Color</div>
     <div class="color-picker" id="color-picker"></div>
-    <button class="modal-confirm" onclick="confirmAddPlayer()">¡AGREGAR!</button>
+    <button class="modal-confirm sm" onclick="confirmAddPlayer()">AGREGAR</button>
     <button class="modal-cancel" onclick="closeAddPlayerModal()">Cancelar</button>
   </div>
 </div>
@@ -772,7 +778,9 @@ const CONDITIONS = [
 const COLORS = [
   '#E53935','#D81B60','#8E24AA','#1E88E5','#00ACC1',
   '#43A047','#F4511E','#F9A825','#6D4C41','#546E7A',
-  '#26A69A','#EC407A'
+  '#26A69A','#EC407A',
+  '#FF7043','#FFCA28','#9CCC65','#00897B','#039BE5','#3949AB',
+  '#7E57C2','#AB47BC','#F06292','#A1887F','#212121','#78909C'
 ];
 
 // ===================== STATE =====================
