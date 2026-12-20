@@ -59,6 +59,7 @@
     flex-wrap: wrap;
     gap: 10px;
     justify-content: center;
+    align-items: center;
     padding: 10px 16px;
     min-height: 58px;
   }
@@ -806,16 +807,22 @@ function onCardClick() {
     return;
   }
   if (players.length === 0) {
-    showToast('¡Agregá jugadores primero! 👆');
+    nextCard();
     return;
   }
   openAssignModal();
 }
 
+function updateHint() {
+  if (!gameStarted) return;
+  document.getElementById('card-hint').textContent =
+    players.length ? 'TAP PARA ASIGNAR GANADOR' : 'TAP PARA PASAR A LA SIGUIENTE';
+}
+
 function startGame() {
   gameStarted = true;
   showNewCard(true);
-  document.getElementById('card-hint').textContent = 'TAP PARA ASIGNAR GANADOR';
+  updateHint();
   document.getElementById('next-btn').style.display = 'block';
   document.getElementById('reset-btn').style.display = 'block';
 }
@@ -958,6 +965,7 @@ function renderPlayers() {
   });
 
   area.appendChild(btn);
+  updateHint();
 }
 
 function darken(hex) {
